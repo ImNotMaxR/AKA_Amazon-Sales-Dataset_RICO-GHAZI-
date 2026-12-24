@@ -1,0 +1,17 @@
+{
+  "name": "aka-amazon-sales-dataset-rico-ghazi",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Tugas Besar AKA (CAK2BAB2) — Amazon CS Product Lookup (Linear Search Iteratif vs Binary Search Rekursif + Merge Sort Manual)",
+  "scripts": {
+    "dev": "concurrently -k -n \"BACKEND,FRONTEND\" -c \"blue,magenta\" \"npm --prefix src/backend start\" \"npm --prefix src/frontend run dev\"",
+    "start": "npm run dev",
+    "install:all": "npm install && npm --prefix src/backend install && npm --prefix src/frontend install",
+    "test": "npm --prefix src/backend test",
+    "benchmark": "npm --prefix src/backend run benchmark",
+    "build": "npm --prefix src/frontend run build"
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0"
+  }
+}

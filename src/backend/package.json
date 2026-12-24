@@ -1,0 +1,17 @@
+{
+  "name": "amazon-product-search-backend",
+  "version": "1.0.0",
+  "description": "Backend Node.js & Modul Algoritma (Linear Search Iteratif, Binary Search Rekursif, Merge Sort Manual, Strategy Pattern) untuk Tugas Besar AKA",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node tests/test.js",
+    "benchmark": "node benchmark/benchmark.js"
+  },
+  "dependencies": {
+    "@resvg/resvg-js": "^2.6.2",
+    "cors": "^2.8.5",
+    "csv-parse": "^5.6.0",
+    "express": "^4.21.2"
+  }
+}
