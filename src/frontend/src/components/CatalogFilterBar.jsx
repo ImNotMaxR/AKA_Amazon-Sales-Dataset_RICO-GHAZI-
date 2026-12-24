@@ -1,12 +1,5 @@
 import React, { useRef, useState } from "react";
-import { ChevronLeft, ChevronRight, RotateCcw } from "lucide-react";
-
-const PRICE_PRESETS = [
-  { label: "< ₹500", min: "", max: "500" },
-  { label: "₹500 – ₹2.000", min: "500", max: "2000" },
-  { label: "₹2.000 – ₹10.000", min: "2000", max: "10000" },
-  { label: "> ₹10.000", min: "10000", max: "" },
-];
+import { Check, ChevronLeft, ChevronRight } from "lucide-react";
 
 function StarIcon({ fillPercent }) {
   return (
@@ -41,12 +34,9 @@ export default function CatalogFilterBar({
   maxPrice,
   onMinPriceChange,
   onMaxPriceChange,
-  onApplyPricePreset,
   minRating,
   onMinRatingChange,
-  onResetFilters,
   priceRange,
-  hasActiveFilters,
 }) {
   const chipScrollRef = useRef(null);
   const [hoverRating, setHoverRating] = useState(null);
@@ -54,6 +44,7 @@ export default function CatalogFilterBar({
   const currentRating = Number(minRating) || 0;
   const displayRating = hoverRating !== null ? hoverRating : currentRating;
 
+  // Geser daftar chip kategori ke kiri atau kanan pakai tombol panah
   const scrollChips = (direction) => {
     if (!chipScrollRef.current) return;
     chipScrollRef.current.scrollBy({
@@ -62,6 +53,7 @@ export default function CatalogFilterBar({
     });
   };
 
+  // Kalau rating yang diklik sama persis dengan yang aktif, balikin ke 0 (semua rating)
   const handleSelectRating = (value) => {
     // Klik nilai yang sama untuk mengembalikan ke 0
     if (currentRating === value) {
@@ -72,10 +64,23 @@ export default function CatalogFilterBar({
   };
 
   return (
-    <section className="filter-bar-card">
+    <div className="catalog-filters">
       {/* Baris 1: Chip Kategori horizontal dengan panah scroll */}
-      <div className="category-chips-row">
-        <span className="filter-inline-label">Kategori</span>
+      <div className="filter-block">
+        <div className="filter-block-header">
+          <span className="filter-label">Kategori</span>
+          {selectedCategories.length > 0 && (
+            <button
+              type="button"
+              className="filter-selected-count"
+              onClick={onClearCategories}
+              title="Klik untuk hapus semua pilihan kategori"
+            >
+              {selectedCategories.length} dipilih
+            </button>
+          )}
+        </div>
+
         <div className="chips-scroller-shell">
           <button
             type="button"
@@ -83,17 +88,10 @@ export default function CatalogFilterBar({
             onClick={() => scrollChips(-1)}
             aria-label="Geser kategori ke kiri"
           >
-            <ChevronLeft size={18} />
+            <ChevronLeft size={16} />
           </button>
 
           <div className="category-chips-track" ref={chipScrollRef}>
-            <button
-              type="button"
-              className={`category-chip ${selectedCategories.length === 0 ? "active" : ""}`}
-              onClick={onClearCategories}
-            >
-              Semua Kategori
-            </button>
             {categories.map((cat) => {
               const isActive = selectedCategories.includes(cat.key);
               return (
@@ -103,6 +101,7 @@ export default function CatalogFilterBar({
                   className={`category-chip ${isActive ? "active" : ""}`}
                   onClick={() => onToggleCategory(cat.key)}
                 >
+                  {isActive && <Check size={14} className="chip-check" />}
                   <span>{cat.label}</span>
                   <span className="chip-badge">{cat.count}</span>
                 </button>
@@ -116,20 +115,19 @@ export default function CatalogFilterBar({
             onClick={() => scrollChips(1)}
             aria-label="Geser kategori ke kanan"
           >
-            <ChevronRight size={18} />
+            <ChevronRight size={16} />
           </button>
         </div>
       </div>
 
-      {/* Baris 2: Range Harga (kiri) & Rating Minimal 5 Bintang 0..5 step 0.5 (kanan) */}
+      {/* Baris 2: Rentang harga (kiri) & Rating minimum (kanan) */}
       <div className="filter-controls-row">
-        {/* Kiri: Range Harga */}
-        <div className="filter-control-group">
+        <div className="filter-control-group price-control-group">
           <div className="control-header">
-            <span className="filter-inline-label">Range Harga (₹)</span>
+            <span className="filter-label">Rentang harga</span>
             {priceRange && (
               <span className="control-hint">
-                ₹{priceRange.min.toLocaleString("id-ID")} – ₹
+                ₹{priceRange.min.toLocaleString("id-ID")}–₹
                 {priceRange.max.toLocaleString("id-ID")}
               </span>
             )}
@@ -139,48 +137,33 @@ export default function CatalogFilterBar({
             <input
               type="number"
               min="0"
-              placeholder="Min (₹)"
+              placeholder="Min. (₹)"
               value={minPrice}
               onChange={(e) => onMinPriceChange(e.target.value)}
               aria-label="Harga Minimum"
             />
-            <span className="range-dash">—</span>
+            <span className="range-dash">–</span>
             <input
               type="number"
               min="0"
-              placeholder="Max (₹)"
+              placeholder="Maks. (₹)"
               value={maxPrice}
               onChange={(e) => onMaxPriceChange(e.target.value)}
               aria-label="Harga Maksimum"
             />
           </div>
-
-          <div className="price-preset-row">
-            {PRICE_PRESETS.map((preset) => {
-              const isActive =
-                minPrice === preset.min && maxPrice === preset.max;
-              return (
-                <button
-                  key={preset.label}
-                  type="button"
-                  className={`preset-chip ${isActive ? "active" : ""}`}
-                  onClick={() => onApplyPricePreset(preset.min, preset.max)}
-                >
-                  {preset.label}
-                </button>
-              );
-            })}
-          </div>
         </div>
 
-        {/* Kanan: Rating Minimal 5 Bintang (0, 0.5, 1, ..., 5) */}
         <div className="filter-control-group rating-control-group">
           <div className="control-header">
-            <span className="filter-inline-label">Rating Minimal</span>
-            <span className="rating-value-badge">
-              {displayRating === 0
-                ? "0.0 ★ (Semua)"
-                : `≥ ${displayRating.toFixed(1)} ★`}
+            <span className="filter-label">
+              Rating minimum{" "}
+              <span className="rating-header-value">
+                /{" "}
+                {displayRating === 0
+                  ? "Semua rating"
+                  : displayRating.toFixed(1).replace(".", ",")}
+              </span>
             </span>
           </div>
 
@@ -190,16 +173,6 @@ export default function CatalogFilterBar({
             role="group"
             aria-label="Pilih rating minimal dari 0 sampai 5"
           >
-            <button
-              type="button"
-              className={`zero-rating-btn ${currentRating === 0 ? "active" : ""}`}
-              onClick={() => onMinRatingChange(0)}
-              onMouseEnter={() => setHoverRating(0)}
-              title="Semua rating (0)"
-            >
-              0
-            </button>
-
             <div className="stars-row">
               {[1, 2, 3, 4, 5].map((starIndex) => {
                 const halfVal = starIndex - 0.5;
@@ -231,24 +204,9 @@ export default function CatalogFilterBar({
                 );
               })}
             </div>
-
-            {hasActiveFilters && (
-              <button
-                type="button"
-                className="reset-filter-pill"
-                onClick={onResetFilters}
-              >
-                <RotateCcw size={13} /> Reset Filter
-              </button>
-            )}
           </div>
-
-          <p className="rating-helper-text">
-            Klik sisi kiri bintang untuk kelipatan <strong>0.5</strong> atau
-            sisi kanan untuk angka bulat (0 – 5).
-          </p>
         </div>
       </div>
-    </section>
+    </div>
   );
 }

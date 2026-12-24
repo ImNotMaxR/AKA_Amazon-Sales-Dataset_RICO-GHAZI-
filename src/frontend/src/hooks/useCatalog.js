@@ -4,16 +4,21 @@ import { useDebounce } from "./useDebounce.js";
 
 /**
  * Custom Hook useCatalog
- * Mengelola seluruh state filter katalog (Kategori, Range Harga ter-debounce,
- * Rating 0..5 step 0.5) dan pagination produk.
+ * Mengelola seluruh state filter katalog (Kategori, Range Harga, dan
+ * Rating 0..5 step 0.5 yang seluruhnya ter-debounce) serta pagination produk.
  */
 export function useCatalog(client = apiClient) {
+  // Semua filter pakai debounce biar ga nembak API terus waktu user lagi milih cepat
   const [selectedCategories, setSelectedCategories] = useState([]);
+  const [debouncedCategoryKey, setDebouncedCategoryKey] = useDebounce(
+    selectedCategories.join(","),
+  );
   const [minPrice, setMinPrice] = useState("");
   const [maxPrice, setMaxPrice] = useState("");
   const [debouncedMinPrice, setDebouncedMinPrice] = useDebounce(minPrice);
   const [debouncedMaxPrice, setDebouncedMaxPrice] = useDebounce(maxPrice);
   const [minRating, setMinRating] = useState(0);
+  const [debouncedMinRating, setDebouncedMinRating] = useDebounce(minRating);
 
   const [products, setProducts] = useState([]);
   const [pageSize, setPageSize] = useState(25);
@@ -26,18 +31,22 @@ export function useCatalog(client = apiClient) {
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState("");
 
+  // Ambil daftar produk dari API pakai nilai filter yang udah lewat masa debounce
   const fetchProducts = useCallback(
     async (pageNumber = 1) => {
       setIsLoading(true);
       setError("");
       try {
+        const categories = debouncedCategoryKey
+          ? debouncedCategoryKey.split(",")
+          : [];
         const data = await client.getProducts({
           page: pageNumber,
           limit: pageSize,
-          categories: selectedCategories,
+          categories,
           minPrice: debouncedMinPrice,
           maxPrice: debouncedMaxPrice,
-          minRating,
+          minRating: debouncedMinRating,
         });
         setProducts(data.items);
         setPagination(data.pagination);
@@ -49,10 +58,10 @@ export function useCatalog(client = apiClient) {
     },
     [
       client,
-      selectedCategories,
+      debouncedCategoryKey,
       debouncedMinPrice,
       debouncedMaxPrice,
-      minRating,
+      debouncedMinRating,
       pageSize,
     ],
   );
@@ -61,6 +70,7 @@ export function useCatalog(client = apiClient) {
     fetchProducts(1);
   }, [fetchProducts]);
 
+  // Tambah atau lepas kategori yang dipilih user di bar chip horizontal
   const toggleCategory = (catKey) => {
     setSelectedCategories((prev) =>
       prev.includes(catKey)
@@ -69,7 +79,10 @@ export function useCatalog(client = apiClient) {
     );
   };
 
-  const clearCategories = () => setSelectedCategories([]);
+  const clearCategories = () => {
+    setSelectedCategories([]);
+    setDebouncedCategoryKey("");
+  };
 
   const applyPricePreset = (min, max) => {
     if (minPrice === min && maxPrice === max) {
@@ -85,13 +98,16 @@ export function useCatalog(client = apiClient) {
     }
   };
 
+  // Bersihin semua filter sekaligus biar tampilan balik ke katalog awal
   const resetFilters = () => {
     setSelectedCategories([]);
+    setDebouncedCategoryKey("");
     setMinPrice("");
     setMaxPrice("");
     setDebouncedMinPrice("");
     setDebouncedMaxPrice("");
     setMinRating(0);
+    setDebouncedMinRating(0);
   };
 
   const hasActiveFilters =

@@ -1,14 +1,20 @@
 import React from "react";
-import { Search, SlidersHorizontal, X } from "lucide-react";
+import { Search, X } from "lucide-react";
 
+/**
+ * SearchBar
+ * Baris pencarian `product_id` di bagian atas kartu katalog dengan tombol Reset filter.
+ */
 export default function SearchBar({
   productId,
   onProductIdChange,
   algorithm,
-  onAlgorithmChange,
   onSearch,
   isSearching,
+  onResetFilters,
+  hasActiveFilters,
 }) {
+  // Submit manual waktu user tekan Enter atau klik tombol Cari
   const handleSubmit = (e) => {
     e.preventDefault();
     if (productId.trim()) {
@@ -17,64 +23,46 @@ export default function SearchBar({
   };
 
   return (
-    <section className="search-hero">
-      <div className="search-hero-inner">
-        <div className="search-hero-header">
-          <div>
-            <h1>Verifikasi Produk Customer Service</h1>
-            <p>
-              Cari produk berdasarkan <code>product_id</code> dari Amazon Sales
-              Dataset dan bandingkan langkah serta waktu eksekusi antara Linear
-              Search (iteratif) dan Binary Search (rekursif).
-            </p>
-          </div>
-        </div>
-
-        <form className="search-form" onSubmit={handleSubmit}>
-          <div className="search-input-wrap">
-            <Search size={18} className="search-icon" />
-            <input
-              type="text"
-              className="search-input"
-              placeholder="Masukkan product_id (contoh: B07JW9H4J1)..."
-              value={productId}
-              onChange={(e) => onProductIdChange(e.target.value)}
-              aria-label="Product ID"
-            />
-            {productId && (
-              <button
-                type="button"
-                className="clear-input-btn"
-                onClick={() => onProductIdChange("")}
-                title="Bersihkan input"
-              >
-                <X size={15} />
-              </button>
-            )}
-          </div>
-
-          <div className="algo-select-wrap">
-            <SlidersHorizontal size={16} className="algo-icon" />
-            <select
-              className="algo-select"
-              value={algorithm}
-              onChange={(e) => onAlgorithmChange(e.target.value)}
-              aria-label="Pilih Mode Algoritma"
+    <div className="catalog-search-row">
+      <form className="catalog-search-form" onSubmit={handleSubmit}>
+        <div className="search-input-wrap">
+          <Search size={16} className="search-icon" aria-hidden="true" />
+          <input
+            type="text"
+            className="search-input"
+            placeholder="Cari product_id (contoh: B07JW9H4J1)"
+            value={productId}
+            onChange={(e) => onProductIdChange(e.target.value)}
+            aria-label="Product ID"
+          />
+          {productId && (
+            <button
+              type="button"
+              className="clear-input-btn"
+              onClick={() => onProductIdChange("")}
+              title="Bersihkan input"
+              aria-label="Bersihkan input"
             >
-              <option value="linear">Linear Search (Iteratif — O(n))</option>
-              <option value="binary">Binary Search (Rekursif — O(log n))</option>
-            </select>
-          </div>
+              <X size={14} />
+            </button>
+          )}
+        </div>
+        <button
+          type="submit"
+          className="search-inline-submit"
+          disabled={isSearching || !productId.trim()}
+        >
+          {isSearching ? "Mencari..." : "Cari"}
+        </button>
+      </form>
 
-          <button
-            type="submit"
-            className="search-submit-btn"
-            disabled={isSearching || !productId.trim()}
-          >
-            {isSearching ? "Mencari..." : "Cari Produk"}
-          </button>
-        </form>
-      </div>
-    </section>
+      <button
+        type="button"
+        className={`reset-filter-link ${hasActiveFilters ? "is-active" : ""}`}
+        onClick={onResetFilters}
+      >
+        Reset filter
+      </button>
+    </div>
   );
 }

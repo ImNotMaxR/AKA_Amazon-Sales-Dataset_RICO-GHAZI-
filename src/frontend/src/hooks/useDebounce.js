@@ -7,6 +7,7 @@ import { useEffect, useState } from "react";
 export function useDebounce(value, delayMs = 1500) {
   const [debouncedValue, setDebouncedValue] = useState(value);
 
+  // Reset timer tiap ada perubahan nilai biar API ga kepanggil berkali-kali
   useEffect(() => {
     const timer = setTimeout(() => {
       setDebouncedValue(value);

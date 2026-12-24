@@ -5,7 +5,7 @@ const PAGE_SIZE_OPTIONS = [10, 25, 50, 100];
 
 /**
  * PaginationBar
- * Komponen pagination bawah dan pemilihan jumlah produk per halaman.
+ * Komponen pagination bawah tabel katalog dengan pemilih baris per halaman.
  */
 export default function PaginationBar({
   pageSize,
@@ -13,15 +13,20 @@ export default function PaginationBar({
   pagination,
   onPageChange,
 }) {
+  // Pindah halaman tabel sekaligus scroll pelan balik ke bagian atas daftar
   const handleNavigate = (nextPage) => {
     onPageChange(nextPage);
-    window.scrollTo({ top: 320, behavior: "smooth" });
+    window.scrollTo({ top: 180, behavior: "smooth" });
   };
 
+  const total = pagination.totalItems || 0;
+  const startItem = total === 0 ? 0 : (pagination.page - 1) * pagination.limit + 1;
+  const endItem = Math.min(total, pagination.page * pagination.limit);
+
   return (
-    <div className="bottom-pagination-bar">
+    <div className="table-pagination-bar">
       <div className="page-size-picker">
-        <label htmlFor="pageSizeSelect">Tampilkan:</label>
+        <label htmlFor="pageSizeSelect">Baris per halaman</label>
         <select
           id="pageSizeSelect"
           value={pageSize}
@@ -29,36 +34,33 @@ export default function PaginationBar({
         >
           {PAGE_SIZE_OPTIONS.map((size) => (
             <option key={size} value={size}>
-              {size} produk
+              {size}
             </option>
           ))}
         </select>
-        <span className="page-size-total">
-          dari <strong>{pagination.totalItems.toLocaleString("id-ID")}</strong>{" "}
-          produk
-        </span>
       </div>
 
       <div className="pagination-controls">
-        <button
-          type="button"
-          className="page-nav-btn"
-          disabled={pagination.page <= 1}
-          onClick={() => handleNavigate(pagination.page - 1)}
-        >
-          <ChevronLeft size={16} /> Sebelumnya
-        </button>
-        <span className="page-indicator">
-          Halaman <strong>{pagination.page}</strong> dari{" "}
-          <strong>{pagination.totalPages}</strong>
+        <span className="page-range-indicator">
+          {startItem}–{endItem} dari {total.toLocaleString("id-ID")}
         </span>
         <button
           type="button"
-          className="page-nav-btn"
+          className="page-icon-btn"
+          disabled={pagination.page <= 1}
+          onClick={() => handleNavigate(pagination.page - 1)}
+          aria-label="Halaman sebelumnya"
+        >
+          <ChevronLeft size={16} />
+        </button>
+        <button
+          type="button"
+          className="page-icon-btn"
           disabled={pagination.page >= pagination.totalPages}
           onClick={() => handleNavigate(pagination.page + 1)}
+          aria-label="Halaman berikutnya"
         >
-          Berikutnya <ChevronRight size={16} />
+          <ChevronRight size={16} />
         </button>
       </div>
     </div>

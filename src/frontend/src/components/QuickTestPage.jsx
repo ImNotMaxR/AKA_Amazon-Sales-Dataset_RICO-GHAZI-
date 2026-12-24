@@ -1,34 +1,75 @@
-import React from "react";
-import { Play, Sparkles, Zap } from "lucide-react";
+import React, { useState } from "react";
+import { Check, Play } from "lucide-react";
 import SearchMetricsPanel from "./SearchMetricsPanel.jsx";
 
 export default function QuickTestPage({
   quickTestIds = [],
+  datasetSize,
   onRunQuickTest,
   isSearching,
   searchResult,
   onCompareOther,
   onClearResult,
 }) {
+  // Simpan skenario yang lagi diklik biar hasil dari katalog ga ikut nyangkut di sini
+  const [activeSelection, setActiveSelection] = useState(null);
+
+  const handleRun = async (item, algo) => {
+    setActiveSelection({
+      key: `${item.label}-${item.productId}`,
+      label: item.label,
+      productId: item.productId,
+      algo,
+    });
+    await onRunQuickTest(item.productId, algo);
+  };
+
+  const handleCompare = async (id, otherAlgo) => {
+    if (activeSelection) {
+      setActiveSelection({ ...activeSelection, algo: otherAlgo });
+    }
+    await onCompareOther(id, otherAlgo);
+  };
+
+  const handleClear = () => {
+    setActiveSelection(null);
+    onClearResult();
+  };
+
+  // Hanya tampilin hasil yang emang berasal dari tombol skenario di halaman Uji cepat
+  const quickTestResult =
+    activeSelection &&
+    searchResult &&
+    searchResult.query === activeSelection.productId
+      ? searchResult
+      : null;
+
+  const activeScenarioLabel = quickTestResult ? activeSelection.label : "";
+
   return (
     <div className="quick-test-page">
-      <div className="quick-test-header">
-        <div className="quick-test-title-row">
-          <div className="quick-test-icon">
-            <Sparkles size={20} />
-          </div>
-          <div>
-            <h2>Pengujian Cepat Skenario Algoritma</h2>
-            <p>
-              Pilih salah satu kartu skenario di bawah untuk langsung menguji{" "}
-              <strong>Linear Search (Iteratif)</strong> atau{" "}
-              <strong>Binary Search (Rekursif)</strong> melalui{" "}
-              <code>ProductSearchContext</code> dan membandingkan jumlah langkah
-              serta waktu eksekusinya.
-            </p>
-          </div>
+      <div className="page-header-row">
+        <div>
+          <h1 className="page-title">Pengujian cepat skenario algoritma</h1>
+          <p className="page-subtitle">
+            Pilih skenario untuk mengukur jumlah langkah dan waktu eksekusi
+            Linear Search atau Binary Search.
+          </p>
         </div>
+
+        {typeof datasetSize === "number" && (
+          <div className="qt-dataset-badge">
+            <strong>n = {datasetSize.toLocaleString("id-ID")}</strong>
+            <span className="qt-dataset-sep">/</span>
+            <span>indeks mulai dari 0</span>
+          </div>
+        )}
       </div>
+
+      <p className="qt-note">
+        Best dan Average memakai ID dari dataset asli. ID pada skenario Worst
+        sengaja tidak ada di sampel.
+      </p>
 
       {/* Kartu Skenario Uji Cepat */}
       <div className="quick-test-grid">
@@ -42,15 +83,22 @@ export default function QuickTestPage({
                 : "best");
           const badgeLabel =
             type === "worst"
-              ? "Worst Case"
+              ? "Worst case"
               : type === "average"
-                ? "Average Case"
-                : "Best Case";
+                ? "Average case"
+                : "Best case";
+          const itemKey = `${item.label}-${item.productId}`;
+          const isLinearActive =
+            activeSelection?.key === itemKey &&
+            activeSelection?.algo === "linear" &&
+            searchResult?.query === item.productId;
+          const isBinaryActive =
+            activeSelection?.key === itemKey &&
+            activeSelection?.algo === "binary" &&
+            searchResult?.query === item.productId;
+
           return (
-            <article
-              key={`${type}-${item.label}-${item.productId}`}
-              className={`quick-test-card card-${type}`}
-            >
+            <article key={`${type}-${itemKey}`} className="quick-test-card">
               <div className="qt-card-top">
                 <span className={`qt-badge qt-badge-${type}`}>
                   {badgeLabel}
@@ -58,25 +106,27 @@ export default function QuickTestPage({
                 <code className="qt-id">{item.productId}</code>
               </div>
 
-              <h3>{item.label}</h3>
+              <h3 className="qt-card-title">{item.label}</h3>
               <p className="qt-hint">{item.hint}</p>
 
               <div className="qt-actions">
                 <button
                   type="button"
-                  className="qt-btn qt-btn-linear"
+                  className={`qt-btn ${isLinearActive ? "is-selected" : ""}`}
                   disabled={isSearching}
-                  onClick={() => onRunQuickTest(item.productId, "linear")}
+                  onClick={() => handleRun(item, "linear")}
                 >
-                  <Play size={14} /> Linear Search
+                  {isLinearActive ? <Check size={14} /> : <Play size={13} />}
+                  <span>Linear Search</span>
                 </button>
                 <button
                   type="button"
-                  className="qt-btn qt-btn-binary"
+                  className={`qt-btn ${isBinaryActive ? "is-selected" : ""}`}
                   disabled={isSearching}
-                  onClick={() => onRunQuickTest(item.productId, "binary")}
+                  onClick={() => handleRun(item, "binary")}
                 >
-                  <Zap size={14} /> Binary Search
+                  {isBinaryActive ? <Check size={14} /> : <Play size={13} />}
+                  <span>Binary Search</span>
                 </button>
               </div>
             </article>
@@ -86,9 +136,11 @@ export default function QuickTestPage({
 
       {/* Hasil & Metrik langsung muncul di halaman ini */}
       <SearchMetricsPanel
-        result={searchResult}
-        onCompareOther={onCompareOther}
-        onClose={onClearResult}
+        result={quickTestResult}
+        onCompareOther={handleCompare}
+        onClose={handleClear}
+        scenarioLabel={activeScenarioLabel}
+        showEmptyState
       />
     </div>
   );

@@ -1,67 +1,52 @@
 import React from "react";
-import {
-  BarChart3,
-  Database,
-  PackageSearch,
-  Sparkles,
-  Store,
-} from "lucide-react";
+import { Play, ShoppingBag, TrendingUp } from "lucide-react";
 
 /**
- * Navbar
- * Komponen navigasi 3 tab utama dan ringkasan jumlah produk unik.
+ * Navbar (Sidebar Navigation)
+ * Komponen navigasi samping dengan teks brand tanpa ikon logo
+ * sesuai standar layout referensi.
  */
-export default function Navbar({ activeTab, onChangeTab, uniqueProductCount }) {
+export default function Navbar({ activeTab, onChangeTab }) {
   return (
-    <header className="navbar">
-      <div className="navbar-inner">
-        <div className="brand">
-          <div className="brand-logo">
-            <Store size={20} />
-          </div>
-          <div>
-            <span className="brand-name">Amazon CS Lookup</span>
-            <span className="brand-tag">AKA CAK2BAB2 · SE-49-04</span>
-          </div>
-        </div>
+    <aside className="sidebar">
+      <div className="sidebar-brand">
+        <span className="brand-name">Amazon Sales Dataset</span>
+      </div>
 
-        <nav className="nav-tabs">
+      {/* Navigasi sidebar yang dibagi jadi layanan pelanggan dan analisis */}
+      <nav className="sidebar-nav" aria-label="Navigasi Utama">
+        <div className="sidebar-group">
+          <span className="sidebar-group-label">Layanan pelanggan</span>
           <button
             type="button"
-            className={`nav-tab ${activeTab === "catalog" ? "active" : ""}`}
+            className={`sidebar-link ${activeTab === "catalog" ? "active" : ""}`}
             onClick={() => onChangeTab("catalog")}
           >
-            <PackageSearch size={16} /> Katalog &amp; Pencarian
+            <ShoppingBag size={16} />
+            <span>Katalog produk</span>
           </button>
+        </div>
+
+        <div className="sidebar-group">
+          <span className="sidebar-group-label">Analisis</span>
           <button
             type="button"
-            className={`nav-tab ${activeTab === "quicktest" ? "active" : ""}`}
+            className={`sidebar-link ${activeTab === "quicktest" ? "active" : ""}`}
             onClick={() => onChangeTab("quicktest")}
           >
-            <Sparkles size={16} /> Uji Cepat
+            <Play size={16} />
+            <span>Uji cepat</span>
           </button>
           <button
             type="button"
-            className={`nav-tab ${activeTab === "benchmark" ? "active" : ""}`}
+            className={`sidebar-link ${activeTab === "benchmark" ? "active" : ""}`}
             onClick={() => onChangeTab("benchmark")}
           >
-            <BarChart3 size={16} /> Grafik Benchmark
+            <TrendingUp size={16} />
+            <span>Laporan pengujian</span>
           </button>
-        </nav>
-
-        {typeof uniqueProductCount === "number" && (
-          <div
-            className="dataset-pill"
-            title="Data unik dari src/data/amazon.csv"
-          >
-            <Database size={14} />
-            <span>
-              <strong>{uniqueProductCount.toLocaleString("id-ID")}</strong>{" "}
-              produk unik
-            </span>
-          </div>
-        )}
-      </div>
-    </header>
+        </div>
+      </nav>
+    </aside>
   );
 }

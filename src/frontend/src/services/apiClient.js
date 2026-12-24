@@ -3,6 +3,7 @@
  * Mengisolasi seluruh komunikasi HTTP dengan backend REST API.
  */
 
+// Helper buat nahan request fetch JSON ke backend dan lempar error kalau status bukan ok
 async function requestJson(url) {
   const res = await fetch(url);
   const data = await res.json().catch(() => ({}));
@@ -25,6 +26,7 @@ export const apiClient = {
     }
   },
 
+  // Susun query param filter katalog sebelum dikirim ke endpoint /api/products
   getProducts({
     page = 1,
     limit = 25,
@@ -44,6 +46,7 @@ export const apiClient = {
     return requestJson(`/api/products?${params.toString()}`);
   },
 
+  // Panggil endpoint pencarian sesuai productId dan algoritma yang dipilih
   searchProduct(productId, algorithm) {
     const params = new URLSearchParams({
       productId,
