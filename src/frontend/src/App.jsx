@@ -66,26 +66,6 @@ export default function App() {
     }
   };
 
-  // Otomatis cari produk begitu user selesai ngetik dan jeda debounce lewat
-  useEffect(() => {
-    if (activeTab !== "catalog" || catalogView !== "list") return;
-    if (!search.shouldSearchDebounced) return;
-
-    search.executeSearch(search.debouncedProductId, search.algorithm).then((res) => {
-      if (res) {
-        setCatalogView("detail");
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      }
-    });
-  }, [
-    activeTab,
-    catalogView,
-    search.debouncedProductId,
-    search.shouldSearchDebounced,
-    search.algorithm,
-    search.executeSearch,
-  ]);
-
   // Balik dari halaman detail ke tabel katalog sambil bersihin hasil lama
   const handleBackToCatalog = () => {
     setCatalogView("list");
@@ -170,11 +150,14 @@ export default function App() {
             <QuickTestPage
               quickTestIds={meta?.quickTestIds || []}
               datasetSize={uniqueCount}
-              onRunQuickTest={(id, algo) => search.executeSearch(id, algo)}
+              // Matiin syncInput biar ID produk dari halaman Uji cepat ga kebawa ke searchbar Katalog
+              onRunQuickTest={(id, algo) =>
+                search.executeSearch(id, algo, { syncInput: false })
+              }
               isSearching={search.isSearching}
               searchResult={search.searchResult}
               onCompareOther={(id, otherAlgo) =>
-                search.executeSearch(id, otherAlgo)
+                search.executeSearch(id, otherAlgo, { syncInput: false })
               }
               onClearResult={search.clearResult}
             />

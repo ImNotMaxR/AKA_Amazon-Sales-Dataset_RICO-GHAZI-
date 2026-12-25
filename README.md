@@ -3,7 +3,7 @@
 - **Mata Kuliah:** Analisis Kompleksitas Algoritma (CAK2BAB2)
 - **Semester:** Ganjil 2026/2027
 - **Kelas:** SE-49-04
-- **Studi Kasus:** #21 — Fitur Pencarian Produk (Tool Internal Marketplace)
+- **Studi Kasus:** #21  Fitur Pencarian Produk (Tool Internal Marketplace)
 - **Repositori:** `AKA_Amazon-Sales-Dataset_RICO-GHAZI-`
 
 Repositori ini dibuat untuk memenuhi Tugas Besar mata kuliah **Analisis Kompleksitas Algoritma (CAK2BAB2)**. Aplikasi yang dibangun merupakan tool internal marketplace berbasis web bergaya e-commerce bagi staf _customer service_ untuk mencari dan memverifikasi detail produk berdasarkan `product_id` dari **1.351 produk unik** pada **Amazon Sales Dataset**. Proyek ini membandingkan secara teoritis dan empiris efisiensi algoritma **Linear Search (Iteratif)** dan **Binary Search (Rekursif)** (didukung **Merge Sort manual**) yang diakses melalui satu kontrak interface bersama (**Strategy Pattern**).
@@ -34,7 +34,7 @@ Setiap algoritma pencarian dan pengurutan dipisahkan ke dalam file modul indepen
 
 Dalam operasional marketplace, staf _customer service_ sering menerima keluhan atau pertanyaan pelanggan yang menyertakan kode identifikasi produk (`product_id` , misalnya `B07JW9H4J1`). Ketika katalog sudah mencapai lebih dari 1.000 produk, pengecekan secara manual atau penggunaan algoritma pencarian yang tidak optimal akan memperlambat verifikasi tiket pelanggan, terutama ketika volume pencarian tinggi atau ID produk tidak terdaftar di sistem.
 
-Proyek ini membangun aplikasi pencarian produk internal sekaligus membandingkan dua pendekatan algoritma berbeda pencarian linear iteratif tanpa pengurutan awal (**Linear Search**) versus pencarian bagi-dua rekursif pada data terurut (**Binary Search** dengan **Merge Sort manual**) — untuk membuktikan perbedaan pertumbuhan waktu eksekusi dan jumlah langkah pada berbagai ukuran masukan.
+Proyek ini membangun aplikasi pencarian produk internal sekaligus membandingkan dua pendekatan algoritma berbeda pencarian linear iteratif tanpa pengurutan awal (**Linear Search**) versus pencarian bagi-dua rekursif pada data terurut (**Binary Search** dengan **Merge Sort manual**)  untuk membuktikan perbedaan pertumbuhan waktu eksekusi dan jumlah langkah pada berbagai ukuran masukan.
 
 ### User Story
 
@@ -47,20 +47,20 @@ Proyek ini membangun aplikasi pencarian produk internal sekaligus membandingkan 
 - **Lokasi file lokal:** `src/data/amazon.csv`
 - **Jumlah data asli hasil import:** **1.465 baris mentah** dengan **1.351 `product_id` unik** (terdapat 114 baris dengan `product_id` berulang pada sub-kategori berbeda). Proses loader melakukan deduplikasi dengan mempertahankan kemunculan pertama agar hasil pencarian antara Linear Search dan Binary Search selalu deterministik dan konsisten.
 - **Kolom yang digunakan (7 kolom):**
-  - `product_id` — Kunci utama pencarian (format ASIN Amazon).
-  - `product_name` — Nama lengkap produk pada _product card_.
-  - `category` — Hierarki kategori produk (kategori utama sebelum pemisah `|` diekstrak untuk filter chip kategori).
-  - `actual_price` — Harga asli produk dalam Rupee (`₹`) atau mata uang India, sekaligus diparsing ke nilai numerik untuk filter _range price_.
-  - `rating` — Nilai rating produk untuk mendukung filter rating minimal 5 bintang (kelipatan `0.5`).
-  - `img_link` — Tautan gambar produk yang ditampilkan pada _product card_ (dilengkapi _fallback_ jika gambar gagal dimuat).
-  - `product_link` — Tautan langsung menuju halaman produk di Amazon.
+  - `product_id`  Kunci utama pencarian (format ASIN Amazon).
+  - `product_name`  Nama lengkap produk pada _product card_.
+  - `category`  Hierarki kategori produk (kategori utama sebelum pemisah `|` diekstrak untuk filter chip kategori).
+  - `actual_price`  Harga asli produk dalam Rupee (`₹`) atau mata uang India, sekaligus diparsing ke nilai numerik untuk filter _range price_.
+  - `rating`  Nilai rating produk untuk mendukung filter rating minimal 5 bintang (kelipatan `0.5`).
+  - `img_link`  Tautan gambar produk yang ditampilkan pada _product card_ (dilengkapi _fallback_ jika gambar gagal dimuat).
+  - `product_link`  Tautan langsung menuju halaman produk di Amazon.
 - **Pengelolaan data uji:** Seluruh 20 ukuran data uji dalam rentang `100` s.d. `1.000` (`n = 114` s.d. `988`) diambil langsung via _sampling_ berurutan dari 1.351 data unik asli `amazon.csv` tanpa membuat data acak buatan.
 
 ### Fitur Aplikasi
 
 - **Sidebar Navigasi & Tata Letak Modern:** Navigasi samping bertajuk **Amazon Sales Dataset** dengan 3 menu utama: **Katalog produk**, **Uji cepat**, dan **Laporan pengujian**.
 - **Searchbar Pencarian `product_id` & Dropdown Algoritma:** Input `product_id` dilengkapi debouncing, tombol hapus (`X`), dropdown pilihan `Linear Search (Iteratif)` dan `Binary Search (Rekursif)`, serta tombol perbandingan cepat ke algoritma lawan.
-- **Filter Katalog & Pagination Bawah:** Chip **Kategori** yang dapat digeser horizontal, input **Range Harga** (`Min — Max`), serta pemilih **Rating Minimal 5 Bintang** kelipatan `0.5` (`0, 0.5, 1, ..., 5`) dengan debouncing, dilengkapi grid kartu produk dan pagination bawah (`10`, `25`, `50`, atau `100` produk per halaman).
+- **Filter Katalog & Pagination Bawah:** Chip **Kategori** yang dapat digeser horizontal, input **Range Harga** (`Min  Max`), serta pemilih **Rating Minimal 5 Bintang** kelipatan `0.5` (`0, 0.5, 1, ..., 5`) dengan debouncing, dilengkapi grid kartu produk dan pagination bawah (`10`, `25`, `50`, atau `100` produk per halaman).
 - **Halaman Detail Hasil Pencarian:** Menampilkan ringkasan metrik eksekusi dan detail produk lengkap dalam tata letak dua kolom disertai *breadcrumb* kembali ke katalog, memuat status ditemukan/tidak, algoritma aktif, **jumlah langkah/perbandingan**, **waktu eksekusi murni (`performance.now()`)**, serta biaya _pre-sorting_ Merge Sort.
 - **Halaman Uji Cepat (Card View):** Menu khusus berisi 5 kartu skenario uji cepat (**Best Case Linear**, **Best Case Binary**, **Average Case Linear**, **Average Case Binary**, dan **Worst Case ID Tidak Ditemukan**) untuk demo langsung perbandingan langkah dan waktu eksekusi.
 - **Halaman Laporan Pengujian Interaktif:** Menampilkan 4 grafik perbandingan dari `src/backend/benchmark/benchmark-results.json` menggunakan Chart.js, mendukung pemilihan hasil pengukuran lintas perangkat berdasarkan CPU & RAM.
@@ -70,21 +70,19 @@ Proyek ini membangun aplikasi pencarian produk internal sekaligus membandingkan 
 
 ## Algoritma yang Dipilih dan Relevansinya
 
-### 1. Linear Search (Iteratif) — `src/backend/algorithms/linearSearch.js`
-
-> **Status implementasi:** Selesai (Dikerjakan oleh Rico Rezkya — NIM: 103022500008, terverifikasi `8 PASS, 0 FAILED`)
+### 1. Linear Search (Iteratif)  `src/backend/algorithms/linearSearch.js`
 
 Linear Search memeriksa elemen array satu per satu dari indeks `0` hingga `n - 1` menggunakan perulangan `for`. Pada setiap iterasi, penghitung langkah (`comparisons`) bertambah 1 lalu `products[i].product_id` dibandingkan dengan `targetId`. Jika cocok, perulangan langsung berhenti (_early exit_).
 
 - **Relevansi terhadap studi kasus:** Linear Search tidak memerlukan data terurut. Pada marketplace dengan katalog kecil atau daftar produk yang sangat sering berubah (_insert/update_ terus-menerus), Linear Search langsung siap dipakai tanpa biaya sorting di awal. Namun, ketika jumlah produk meningkat dan ID yang dicari berada di posisi belakang atau tidak ada di dataset, waktu pencarian meningkat lurus mengikuti jumlah produk ($O(n)$).
 
-### 2. Merge Sort Manual & Binary Search (Rekursif) — `mergeSort.js` & `binarySearch.js`
+### 2. Merge Sort Manual & Binary Search (Rekursif)  `mergeSort.js` & `binarySearch.js`
 
 - **Merge Sort Manual (`src/backend/algorithms/mergeSort.js`):** Sebelum Binary Search dijalankan, salinan daftar produk diurutkan menaik (_ascending_) berdasarkan `product_id` secara manual menggunakan pendekatan _Divide and Conquer_ (`sorting()` dan `merge()` top-level dengan perbandingan string `left[i].product_id <= right[j].product_id`). Merge Sort dipilih karena memiliki kompleksitas stabil $\Theta(n \log n)$ pada semua kasus tanpa risiko degradasi $O(n^2)$.
 - **Binary Search Rekursif (`src/backend/algorithms/binarySearch.js`):** Bekerja dengan membagi dua ruang pencarian (`low` hingga `high`) pada setiap pemanggilan fungsi rekursif. Elemen tengah `mid = Math.floor((low + high) / 2)` dibandingkan dengan `targetId`. Jika lebih kecil, rekursi berlanjut ke belahan kiri (`low .. mid - 1`); jika lebih besar, ke belahan kanan (`mid + 1 .. high`), hingga ditemukan atau batas habis (`low > high`).
-- **Relevansi terhadap studi kasus:** Pada tool internal _customer service_ dengan lebih dari 1.000 produk yang relatif stabil dan dicari berulang kali sepanjang hari, Binary Search memangkas jumlah perbandingan secara drastis — maksimal hanya **10 langkah** untuk 1.000 produk (atau 11 langkah untuk 1.351 produk) dibandingkan hingga 1.000+ langkah pada Linear Search.
+- **Relevansi terhadap studi kasus:** Pada tool internal _customer service_ dengan lebih dari 1.000 produk yang relatif stabil dan dicari berulang kali sepanjang hari, Binary Search memangkas jumlah perbandingan secara drastis  maksimal hanya **10 langkah** untuk 1.000 produk (atau 11 langkah untuk 1.351 produk) dibandingkan hingga 1.000+ langkah pada Linear Search.
 
-### 3. Penerapan Search Interface (Strategy Pattern) — `src/backend/algorithms/searchInterface.js`
+### 3. Penerapan Search Interface (Strategy Pattern)  `src/backend/algorithms/searchInterface.js`
 
 Kedua algoritma diakses melalui satu kontrak interface seragam:
 
@@ -99,11 +97,11 @@ Kedua algoritma diakses melalui satu kontrak interface seragam:
 AKA_Amazon-Sales-Dataset_RICO-GHAZI-/
 ├── package.json                           # Skrip root (concurrently) untuk menjalankan backend & frontend sekaligus
 ├── README.md                              # Dokumentasi utama dan laporan hasil pengujian
-├── screenshots/                           # 4 grafik benchmark PNG (tersedia) & 4 screenshot UI [TODO]
-│   ├── 01-tampilan-awal.png               # [TODO] Tampilan halaman Katalog produk & filter
-│   ├── 02-linear-search.png               # [TODO] Detail hasil pencarian Linear Search (iteratif)
-│   ├── 03-binary-search.png               # [TODO] Detail hasil pencarian Binary Search (rekursif)
-│   ├── 04-not-found.png                   # [TODO] Kondisi product_id tidak ditemukan
+├── screenshots/                           # 4 grafik benchmark PNG (tersedia) & 4 screenshot UI 
+│   ├── 01-tampilan-awal.png               # Tampilan halaman Katalog produk & filter
+│   ├── 02-linear-search.png               # Detail hasil pencarian Linear Search (iteratif)
+│   ├── 03-binary-search.png               # Detail hasil pencarian Binary Search (rekursif)
+│   ├── 04-not-found.png                   # Kondisi product_id tidak ditemukan
 │   ├── 05-grafik-best-case.png            # Grafik Best Case (Running Time vs n)
 │   ├── 06-grafik-average-case.png         # Grafik Average Case (Running Time vs n)
 │   ├── 07-grafik-worst-case.png           # Grafik Worst Case (Running Time vs n)
@@ -170,7 +168,7 @@ AKA_Amazon-Sales-Dataset_RICO-GHAZI-/
 
 ## Cara Menjalankan Aplikasi
 
-- **Bahasa / Framework:** Full-Stack JavaScript — Backend **Node.js (ESM) + Express.js**, Frontend **React 18 + Vite**, Grafik **Chart.js** & **@resvg/resvg-js**.
+- **Bahasa / Framework:** Full-Stack JavaScript  Backend **Node.js (ESM) + Express.js**, Frontend **React 18 + Vite**, Grafik **Chart.js** & **@resvg/resvg-js**.
 - **Prasyarat:** Node.js v18+ (diuji pada Node.js v24.16.0) dan npm.
 
 1. **Clone repositori ke komputer lokal:**
@@ -212,22 +210,20 @@ AKA_Amazon-Sales-Dataset_RICO-GHAZI-/
 
 ## Screenshot Aplikasi
 
-> **Status:** `[TODO — 4 grafik benchmark (05–08) sudah tersedia di screenshots/. Simpan 4 tangkapan layar aplikasi berjalan (01–04) dari http://localhost:5173/ ke folder screenshots/]`
-
 1. **Tampilan awal halaman Katalog produk dan filter**
-   - `[TODO: screenshots/01-tampilan-awal.png]`
+   ![Tampilan Awal Katalog](screenshots/01-tampilan-awal-halaman.png)
    - Penjelasan: Menampilkan sidebar navigasi (**Katalog produk**, **Uji cepat**, **Laporan pengujian**), searchbar `product_id` beserta dropdown algoritma, filter katalog (chip kategori horizontal, range harga, rating 5 bintang `0–5` step `0.5`), grid _product cards_, dan pagination bawah.
 
 2. **Detail hasil pencarian dengan Linear Search (Iteratif)**
-   - `[TODO: screenshots/02-linear-search.png]`
+    ![Detail Hasil Pencarian Produk Menggunakan Linear Search](screenshots/02-linear-search.png)
    - Penjelasan: Menampilkan halaman **Detail Hasil Pencarian** menggunakan `LinearSearch` melalui `ProductSearchContext` dalam tata letak dua kolom, memperlihatkan jumlah langkah/perbandingan linear, waktu eksekusi murni (`performance.now()`), status iteratif tanpa sorting, serta detail produk lengkap beserta tautan ke Amazon (`product_link`).
 
 3. **Detail hasil pencarian dengan Binary Search (Rekursif)**
-   - `[TODO: screenshots/03-binary-search.png]`
+    ![Detail Hasil Pencarian Produk Menggunakan Binary Search](screenshots/03-binary-search.png)
    - Penjelasan: Menampilkan halaman **Detail Hasil Pencarian** pada `product_id` yang sama menggunakan `BinarySearch`, memperlihatkan penurunan drastis jumlah langkah/perbandingan (maksimal 11 langkah untuk 1.351 produk) serta informasi biaya _pre-sorting_ Merge Sort manual di awal.
 
 4. **Kondisi ketika `product_id` tidak ditemukan**
-   - `[TODO: screenshots/04-not-found.png]`
+    ![Detail Hasil Pencarian Saat Not Found](screenshots/04-not-found.png)
    - Penjelasan: Menampilkan penanganan _worst case_ saat pengguna memasukkan ID tidak terdaftar (`ZZZZZZZZZZ`), menunjukkan status _Produk Tidak Ditemukan_ beserta jumlah langkah penuh yang ditempuh algoritma.
 
 ---
@@ -263,11 +259,11 @@ AKA_Amazon-Sales-Dataset_RICO-GHAZI-/
 
 ### Rangkuman Kelas Kompleksitas
 
-| Algoritma                      | Pendekatan |      Best Case       |          Average Case          |           Worst Case           | Prasyarat Data       |
-| :----------------------------- | :--------- | :------------------: | :----------------------------: | :----------------------------: | :------------------- |
-| **Linear Search**              | Iteratif   | $\Theta(1)$ / $O(1)$ |      $\Theta(n)$ / $O(n)$      |      $\Theta(n)$ / $O(n)$      | Tidak perlu terurut  |
-| **Binary Search**              | Rekursif   | $\Theta(1)$ / $O(1)$ | $\Theta(\log n)$ / $O(\log n)$ | $\Theta(\log n)$ / $O(\log n)$ | Wajib terurut menaik |
-| **Merge Sort** _(Pre-sorting)_ | Rekursif   |  $\Theta(n \log n)$  |       $\Theta(n \log n)$       |       $\Theta(n \log n)$       | —                    |
+| Algoritma                      | Pendekatan | Best Case (Big-O) | Average Case (Big-Theta) | Worst Case (Big-Omega) | Prasyarat Data       |
+| :----------------------------- | :--------- | :---------------: | :----------------------: | :--------------------: | :------------------- |
+| **Linear Search**              | Iteratif   |      $O(1)$       |       $\Theta(n)$        |      $\Omega(n)$       | Tidak perlu terurut  |
+| **Binary Search**              | Rekursif   |      $O(1)$       |     $\Theta(\log n)$     |    $\Omega(\log n)$    | Wajib terurut menaik |
+| **Merge Sort** _(Pre-sorting)_ | Rekursif   |   $O(n \log n)$   |    $\Theta(n \log n)$    |   $\Omega(n \log n)$   |                     |
 
 ### Pembuktian Teoritis (Aturan S1, S2, R1, R2 & Relasi Rekurens)
 
@@ -282,52 +278,61 @@ Mengacu pada aturan penjumlahan (_summation formulas_) dan aturan manipulatif pa
 
 Operasi dasar (_basic operation_): perbandingan `products[i].product_id === targetId`.
 
-- **Best Case:** Elemen ditemukan pada `i = 0`, sehingga $C_{\text{best}}(n) = 1 \in \Theta(1)$.
-- **Worst Case:** Elemen tidak ditemukan di dalam dataset, sehingga perulangan berjalan penuh dari `i = 0` sampai `n - 1`. Menggunakan **S1**:
+- **Best Case (Big-O):** Elemen ditemukan pada `i = 0`, sehingga $C_{\text{best}}(n) = 1 \in O(1)$.
+- **Worst Case (Big-Omega):** Elemen tidak ditemukan di dalam dataset, sehingga perulangan berjalan penuh dari `i = 0` sampai `n - 1`. Menggunakan **S1**:
 
-  $$
-  C_{\text{worst}}(n) = \sum_{i=0}^{n-1} 1 = (n - 1) - 0 + 1 = n \in \Theta(n)
-  $$
+```math
+C_{\text{worst}}(n) = \sum_{i=0}^{n-1} 1 = (n - 1) - 0 + 1 = n \in \Omega(n)
+```
 
-- **Average Case:** Diasumsikan peluang target ditemukan di posisi ke-$i$ ($i = 1, 2, \dots, n$) seragam sebesar $\frac{1}{n}$. Menggunakan **R1** dan **S2**:
+- **Average Case (Big-Theta):** Diasumsikan peluang target ditemukan di posisi ke- $i$ ($i = 1, 2, \dots, n$) seragam sebesar $\frac{1}{n}$. Menggunakan **R1** dan **S2**:
 
-  $$
-  C_{\text{avg}}(n) = \sum_{i=1}^{n} \left(\frac{1}{n} \cdot i\right) \stackrel{\text{R1}}{=} \frac{1}{n} \sum_{i=1}^{n} i \stackrel{\text{S2}}{=} \frac{1}{n} \cdot \frac{n(n+1)}{2} = \frac{n+1}{2} \in \Theta(n)
-  $$
+```math
+C_{\text{avg}}(n) = \sum_{i=1}^{n} \left(\frac{1}{n} \cdot i\right) \overset{\text{R1}}{=} \frac{1}{n} \sum_{i=1}^{n} i \overset{\text{S2}}{=} \frac{1}{n} \cdot \frac{n(n+1)}{2} = \frac{n+1}{2} \in \Theta(n)
+```
 
-  _(Prediksi teoritis pada `n = 988`: $(988 + 1)/2 = 494{,}5$ perbandingan.)_
+Prediksi teoritis pada `n = 988`:
+
+```math
+\frac{988 + 1}{2} = 494.5 \text{ perbandingan}
+```
 
 #### 2. Analisis Binary Search (Rekursif)
 
 Operasi dasar: evaluasi elemen tengah `sortedProducts[mid].product_id` pada tiap panggilan rekursif.
 
-- **Best Case:** Target tepat berada di `mid` awal → $C_{\text{best}}(n) = 1 \in \Theta(1)$.
-- **Worst Case (Relasi Rekurens & Substitusi Mundur):** Setiap pemanggilan rekursif melakukan 1 evaluasi tengah lalu memangkas ukuran masalah menjadi separuhnya:
+- **Best Case (Big-O):** Target tepat berada di `mid` awal → $C_{\text{best}}(n) = 1 \in O(1)$.
+- **Worst Case (Big-Omega  Relasi Rekurens & Substitusi Mundur):** Setiap pemanggilan rekursif melakukan 1 evaluasi tengah lalu memangkas ukuran masalah menjadi separuhnya:
 
-  $$
-  T(n) = T\left(\left\lfloor \frac{n}{2} \right\rfloor\right) + 1, \quad T(1) = 1
-  $$
+```math
+T(n) = T\left(\left\lfloor \frac{n}{2} \right\rfloor\right) + 1, \quad T(1) = 1
+```
 
-  Dengan substitusi untuk $n = 2^k$ ($k = \log_2 n$):
+Dengan substitusi untuk $n = 2^k$ ($k = \log_2 n$):
 
-  $$
-  T(2^k) = T(2^{k-1}) + 1 = T(2^{k-2}) + 2 = \dots = T(2^0) + k = 1 + \log_2 n
-  $$
+```math
+T(2^k) = T(2^{k-1}) + 1 = T(2^{k-2}) + 2 = \dots = T(2^0) + k = 1 + \log_2 n
+```
 
-  Untuk sembarang $n \ge 1$, diperoleh $C_{\text{worst}}(n) = \lfloor \log_2 n \rfloor + 1 \in \Theta(\log n)$. Melalui **Master Theorem** ($a = 1, b = 2, d = 0 \Rightarrow a = b^d$), hasilnya konsisten $\Theta(n^0 \log n) = \Theta(\log n)$.
-  _(Prediksi teoritis pada `n = 988`: $\lfloor \log_2 988 \rfloor + 1 = 9 + 1 = 10$ langkah.)_
+Untuk sembarang $n \ge 1$, diperoleh $C_{\text{worst}}(n) = \lfloor \log_2 n \rfloor + 1 \in \Omega(\log n)$. Melalui **Master Theorem** ($a = 1, b = 2, d = 0 \Rightarrow a = b^d$), pertumbuhannya konsisten logaritmik $\Omega(n^0 \log n) = \Omega(\log n)$.
 
-- **Average Case:** Rata-rata kedalaman pohon keputusan biner untuk $n$ elemen mendekati $\log_2 n - 1 \in \Theta(\log n)$ (prediksi teoritis pada `n = 988` sekitar `8,95` langkah).
+Prediksi teoritis pada `n = 988`:
+
+```math
+\lfloor \log_2 988 \rfloor + 1 = 9 + 1 = 10 \text{ langkah}
+```
+
+- **Average Case (Big-Theta):** Rata-rata kedalaman pohon keputusan biner untuk $n$ elemen mendekati $\log_2 n - 1 \in \Theta(\log n)$ (prediksi teoritis pada `n = 988` sekitar `8,95` langkah).
 
 #### 3. Analisis Merge Sort (Manual Rekursif)
 
-Relasi rekurens untuk pembagian menjadi 2 sub-masalah ukuran $n/2$ dan proses penggabungan linear $O(n)$:
+Relasi rekurens untuk pembagian menjadi 2 sub-masalah ukuran $n/2$ dan proses penggabungan linear $n$:
 
-$$
+```math
 T(n) = 2T\left(\frac{n}{2}\right) + n, \quad T(1) = 0
-$$
+```
 
-Dengan **Master Theorem** ($a = 2, b = 2, d = 1 \Rightarrow a = b^d$), diperoleh $T(n) \in \Theta(n \log n)$ pada seluruh kasus.
+Dengan **Master Theorem** ($a = 2, b = 2, d = 1 \Rightarrow a = b^d$), diperoleh kompleksitas $O(n \log n)$ untuk Best Case, $\Theta(n \log n)$ untuk Average Case, dan $\Omega(n \log n)$ untuk Worst Case.
 
 ---
 
@@ -362,7 +367,7 @@ Satuan waktu pencarian: **microsecond (µs)** · Satuan waktu Merge Sort: **mili
 |        944        | `B07JW9H4J1`  |       1        |       0.043       | `B08P9RYPLR`  |       1        |       0.044       |
 |        988        | `B07JW9H4J1`  |       1        |       0.043       | `B08MCD9JFY`  |       1        |       0.044       |
 
-_Penjelasan:_ Pada Best Case, kedua algoritma berhenti tepat pada pemeriksaan pertama (`1` perbandingan) di seluruh 20 ukuran data. Waktu eksekusinya sangat konstan di kisaran `0.043–0.044 µs` untuk Linear Search dan `0.044–0.046 µs` untuk Binary Search — membuktikan kompleksitas $O(1)$ yang tidak dipengaruhi pertambahan `n`. Selisih tipis sekitar `0.001–0.002 µs` berasal dari overhead pemanggilan fungsi rekursif pada Binary Search.
+_Penjelasan:_ Pada Best Case, kedua algoritma berhenti tepat pada pemeriksaan pertama (`1` perbandingan) di seluruh 20 ukuran data. Waktu eksekusinya sangat konstan di kisaran `0.043–0.044 µs` untuk Linear Search dan `0.044–0.046 µs` untuk Binary Search  membuktikan kompleksitas $O(1)$ yang tidak dipengaruhi pertambahan `n`. Selisih tipis sekitar `0.001–0.002 µs` berasal dari overhead pemanggilan fungsi rekursif pada Binary Search.
 
 #### 2. Average Case
 
@@ -416,7 +421,7 @@ _Penjelasan:_ Rata-rata langkah Linear Search tepat mengikuti rumus teoritis $(n
 |        944        |      944       |       4.228       |       10       |       0.165       |      25.65x       |          8.150          |        0.1462         |
 |        988        |      988       |       4.458       |       10       |       0.166       |      26.83x       |          8.601          |        0.1596         |
 
-_Penjelasan:_ Karena ID `ZZZZZZZZZZ` tidak terdaftar di dataset, Linear Search harus memeriksa seluruh elemen (`n` langkah), sehingga waktunya naik lurus dari `0.521 µs` menjadi `4.458 µs` (`8.55x`). Sebaliknya, Binary Search hanya naik bertahap mengikuti batas pangkat dua $\lfloor \log_2 n \rfloor + 1$: `7` langkah (`n = 114`: `0.127 µs`), `8` langkah (`n = 163–208`: `0.140–0.141 µs`), `9` langkah (`n = 257–486`: `0.151–0.155 µs`), hingga `10` langkah (`n = 531–988`: `0.165–0.169 µs`), menghasilkan percepatan **`26.83x`** pada `n = 988`. Waktu Merge Sort awal meningkat mulus dari `0.0090 ms` (`645` perbandingan) menjadi `0.1596 ms` (`8.601` perbandingan) sesuai $\Theta(n \log n)$, dan hanya dijalankan satu kali di awal.
+_Penjelasan:_ Karena ID `ZZZZZZZZZZ` tidak terdaftar di dataset, Linear Search harus memeriksa seluruh elemen (`n` langkah), sehingga waktunya naik lurus dari `0.521 µs` menjadi `4.458 µs` (`8.55x`). Sebaliknya, Binary Search hanya naik bertahap mengikuti batas pangkat dua $\lfloor \log_2 n \rfloor + 1$: `7` langkah (`n = 114`: `0.127 µs`), `8` langkah (`n = 163–208`: `0.140–0.141 µs`), `9` langkah (`n = 257–486`: `0.151–0.155 µs`), hingga `10` langkah (`n = 531–988`: `0.165–0.169 µs`), menghasilkan percepatan **`26.83x`** pada `n = 988`. Waktu Merge Sort awal meningkat mulus dari `0.0090 ms` (`645` perbandingan) menjadi `0.1596 ms` (`8.601` perbandingan) sesuai $\Omega(n \log n)$, dan hanya dijalankan satu kali di awal.
 
 #### 4. Ringkasan Validasi Lintas Perangkat (`n = 988`)
 
@@ -445,21 +450,20 @@ _Penjelasan:_ Karena ID `ZZZZZZZZZZ` tidak terdaftar di dataset, Linear Search h
 ## Analisis Perbandingan
 
 1. **Kesesuaian Hasil Empiris dengan Teori:**
-   Dari 20 ukuran data (`n = 114` s.d. `988`), hasil pengukuran empiris sangat konsisten dengan analisis asimtotik teoritisnya. Pada **Best Case**, kedua algoritma datar pada kisaran `0.043–0.046 µs` karena langsung berhenti pada pengecekan pertama (`1` langkah, $\Theta(1)$). Ketika ukuran data meningkat **`8.67x`** (`114 → 988`), waktu eksekusi **Linear Search** meningkat sebanding secara linear: **`7.69x`** pada Average Case (`0.285 → 2.193 µs`) dan **`8.55x`** pada Worst Case (`0.521 → 4.458 µs`). Sebaliknya, **Binary Search** hanya meningkat **`1.46x`** pada Average Case (`0.121 → 0.177 µs`) dan **`1.31x`** pada Worst Case (`0.127 → 0.166 µs`), bahkan menunjukkan pola loncatan bertingkat tepat di batas perpangkatan dua ($2^7=128$, $2^8=256$, $2^9=512$) sesuai kurva $\Theta(\log n)$.
+   Dari 20 ukuran data (`n = 114` s.d. `988`), hasil pengukuran empiris sangat konsisten dengan analisis asimtotik teoritisnya. Pada **Best Case**, kedua algoritma datar pada kisaran `0.043–0.046 µs` karena langsung berhenti pada pengecekan pertama (`1` langkah, $O(1)$). Ketika ukuran data meningkat **`8.67x`** (`114 → 988`), waktu eksekusi **Linear Search** meningkat sebanding secara linear: **`7.69x`** pada Average Case (`0.285 → 2.193 µs`) dan **`8.55x`** pada Worst Case (`0.521 → 4.458 µs`). Sebaliknya, **Binary Search** hanya meningkat **`1.46x`** pada Average Case (`0.121 → 0.177 µs`) dan **`1.31x`** pada Worst Case (`0.127 → 0.166 µs`), bahkan menunjukkan pola loncatan bertingkat tepat di batas perpangkatan dua ($2^7=128$, $2^8=256$, $2^9=512$) sesuai kurva $\Theta(\log n)$ (Average) dan $\Omega(\log n)$ (Worst).
 2. **Efisiensi Jumlah Langkah (Operasi Dasar):**
-   Pada `n = 988` untuk **Average Case**, Linear Search rata-rata memerlukan `494.50` perbandingan, sedangkan Binary Search hanya `8.97` perbandingan — menghemat **`98.19%`** operasi perbandingan. Pada **Worst Case** (`ZZZZZZZZZZ`), Linear Search memeriksa penuh `988` elemen sementara Binary Search hanya menempuh `10` langkah, atau hemat **`98.99%`** dengan kecepatan eksekusi **`26.83x`** lebih cepat.
+   Pada `n = 988` untuk **Average Case**, Linear Search rata-rata memerlukan `494.50` perbandingan, sedangkan Binary Search hanya `8.97` perbandingan  menghemat **`98.19%`** operasi perbandingan. Pada **Worst Case** (`ZZZZZZZZZZ`), Linear Search memeriksa penuh `988` elemen sementara Binary Search hanya menempuh `10` langkah, atau hemat **`98.99%`** dengan kecepatan eksekusi **`26.83x`** lebih cepat.
 3. **Pengaruh Overhead Rekursi pada Binary Search:**
    Implementasi rekursif Binary Search memang memiliki sedikit overhead _call stack_ di tiap pemanggilan fungsi, yang terlihat dari selisih tipis `0.001–0.002 µs` pada Best Case dibanding Linear Search iteratif. Namun, begitu pencarian berjalan pada Average maupun Worst Case sejak ukuran terkecil (`n = 114`), penghematan langkah logaritmik jauh melampaui overhead rekursi tersebut sehingga Binary Search tetap unggul signifikan.
 4. **Dampak Biaya Sorting di Depan:**
-   Karena Binary Search mensyaratkan data terurut, terdapat biaya awal Merge Sort manual sebesar **`0.1596 ms`** (`159.6 µs`, `8.601` perbandingan) untuk `n = 988`. Untuk satu kali pencarian saja, biaya sorting ini jauh lebih besar daripada satu kali Linear Search — sekitar **`72.8x`** lebih lama dibandingkan Linear Search Average (`2.193 µs`) atau **`35.8x`** dibandingkan Linear Search Worst (`4.458 µs`). Tingginya biaya awal ini juga dipengaruhi oleh jenis data yang diurutkan: Merge Sort membandingkan `product_id` bertipe **string** (bukan angka primitif) karakter per karakter, sekaligus menyalin objek dan membuat sub-array di setiap tahap penggabungan, sedangkan Linear Search cukup memeriksa kecocokan ID dalam satu perulangan tanpa menyalin data. Meski demikian, karena sorting hanya dijalankan satu kali saat katalog dimuat ke memori, biaya tersebut segera tertutupi ketika pencarian dilakukan berulang kali.
+   Karena Binary Search mensyaratkan data terurut, terdapat biaya awal Merge Sort manual sebesar **`0.1596 ms`** (`159.6 µs`, `8.601` perbandingan) untuk `n = 988`. Untuk satu kali pencarian saja, biaya sorting ini jauh lebih besar daripada satu kali Linear Search  sekitar **`72.8x`** lebih lama dibandingkan Linear Search Average (`2.193 µs`) atau **`35.8x`** dibandingkan Linear Search Worst (`4.458 µs`). Tingginya biaya awal ini juga dipengaruhi oleh jenis data yang diurutkan: Merge Sort membandingkan `product_id` bertipe **string** (bukan angka primitif) karakter per karakter, sekaligus menyalin objek dan membuat sub-array di setiap tahap penggabungan, sedangkan Linear Search cukup memeriksa kecocokan ID dalam satu perulangan tanpa menyalin data. Meski demikian, karena sorting hanya dijalankan satu kali saat katalog dimuat ke memori, biaya tersebut segera tertutupi ketika pencarian dilakukan berulang kali.
 5. **Pengujian pada Dua Perangkat:**
-   Pengujian pada dua perangkat berbeda dalam `benchmark-results.json` — **Laptop Ghazi** (`AMD Ryzen 5 5600H`) dan **PC Rico** (`AMD Ryzen 5 3500`) — menunjukkan bahwa meskipun waktu eksekusi berbeda akibat arsitektur dan _clock speed_ CPU, **jumlah perbandingan 100% identik**, rasio percepatan Binary Search pada `n = 988` sangat konsisten (**`12.41x` vs `12.80x`** di Average Case; **`26.83x` vs `26.36x`** di Worst Case), serta nilai Break-Even Point berada pada rentang yang berdekatan (`80` vs `74` pencarian pada Average Case; `38` vs `36` pencarian pada Worst Case).
+   Pengujian pada dua perangkat berbeda dalam `benchmark-results.json`  **Laptop Ghazi** (`AMD Ryzen 5 5600H`) dan **PC Rico** (`AMD Ryzen 5 3500`)  menunjukkan bahwa meskipun waktu eksekusi berbeda akibat arsitektur dan _clock speed_ CPU, **jumlah perbandingan 100% identik**, rasio percepatan Binary Search pada `n = 988` sangat konsisten (**`12.41x` vs `12.80x`** di Average Case; **`26.83x` vs `26.36x`** di Worst Case), serta nilai Break-Even Point berada pada rentang yang berdekatan (`80` vs `74` pencarian pada Average Case; `38` vs `36` pencarian pada Worst Case).
 
 ---
 
 ## Mini ADR (Architecture Decision Record)
-
-- **Status:** Accepted (Berdasarkan hasil benchmark 20 ukuran data pada Laptop Ghazi dan tervalidasi pada PC Rico)
+- Mini ADR ini Berdasarkan hasil benchmark 20 ukuran data pada Laptop Ghazi dan tervalidasi pada PC Rico
 - **Topik:** Pemilihan algoritma pencarian produk berdasarkan `product_id` untuk tool internal _customer service_ marketplace.
 - **Konteks:** Staf _customer service_ perlu memverifikasi detail produk secara cepat dari **1.351 produk unik** (dan terus berkembang ke ribuan produk). Aplikasi menyediakan **Linear Search (Iteratif)** dan **Binary Search (Rekursif + Merge Sort Manual)** melalui **Search Interface / Strategy Pattern** (`ProductSearchContext`).
 
@@ -479,21 +483,35 @@ _Penjelasan:_ Karena ID `ZZZZZZZZZZ` tidak terdaftar di dataset, Linear Search h
 
 Binary Search dengan biaya sorting awal Merge Sort ($T_{\text{sort}}$) mulai lebih hemat total waktu dibandingkan Linear Search setelah $q$ kali pencarian (_query_) ketika:
 
-$$
+```math
 T_{\text{sort}}(n) + q \cdot T_{\text{binary}}(n) < q \cdot T_{\text{linear}}(n) \implies q > \frac{T_{\text{sort}}(n)}{T_{\text{linear}}(n) - T_{\text{binary}}(n)}
-$$
+```
 
 Substitusi angka pengukuran utama pada **`n = 988`** (**Laptop Ghazi**):
 
-- $T_{\text{sort}}(988) = 0{,}1596\text{ ms}$
+```math
+T_{\text{sort}}(988) = 0.1596\text{ ms}
+```
+
 - **Skenario Average Case:**
-  - $q_{\text{avg}}^* = \left\lceil \frac{0{,}1596}{0{,}002193 - 0{,}000177} \right\rceil = \mathbf{80\text{ pencarian}}$
+
+```math
+q_{\text{avg}}^* = \left\lceil \frac{0.1596}{0.002193 - 0.000177} \right\rceil = \mathbf{80\text{ pencarian}}
+```
+
 - **Skenario Worst Case:**
-  - $q_{\text{worst}}^* = \left\lceil \frac{0{,}1596}{0{,}004458 - 0{,}000166} \right\rceil = \mathbf{38\text{ pencarian}}$
 
-_(Hasil pembanding pada **PC Rico** menunjukkan pola serupa: dengan $T_{\text{sort}}(988) = 0{,}2050\text{ ms}$, diperoleh $q_{\text{avg}}^* = \mathbf{74\text{ pencarian}}$ dan $q_{\text{worst}}^* = \mathbf{36\text{ pencarian}}$.)\_
+```math
+q_{\text{worst}}^* = \left\lceil \frac{0.1596}{0.004458 - 0.000166} \right\rceil = \mathbf{38\text{ pencarian}}
+```
 
-_(Sebagai catatan, jika dihitung hanya dari jumlah perbandingan, Break-Even Point berada di sekitar `18` pencarian pada Average Case dan `9` pencarian pada Worst Case. Nilai Break-Even berdasarkan waktu nyata menjadi lebih tinggi — `80` dan `38` pencarian — karena setiap langkah Merge Sort membandingkan `product_id` bertipe **string** bukan angka primitif serta melibatkan penyalinan array, sehingga satu langkah sorting membutuhkan waktu lebih besar dibandingkan satu langkah pengecekan pada Linear Search.)_
+Hasil pembanding pada **PC Rico** menunjukkan pola serupa:
+
+```math
+T_{\text{sort}}(988) = 0.2050\text{ ms}, \quad q_{\text{avg}}^* = \mathbf{74\text{ pencarian}}, \quad q_{\text{worst}}^* = \mathbf{36\text{ pencarian}}
+```
+
+_(Sebagai catatan, jika dihitung hanya dari jumlah perbandingan, Break-Even Point berada di sekitar `18` pencarian pada Average Case dan `9` pencarian pada Worst Case. Nilai Break-Even berdasarkan waktu nyata menjadi lebih tinggi  `80` dan `38` pencarian  karena setiap langkah Merge Sort membandingkan `product_id` bertipe **string** bukan angka primitif serta melibatkan penyalinan array, sehingga satu langkah sorting membutuhkan waktu lebih besar dibandingkan satu langkah pengecekan pada Linear Search.)_
 
 ### Keputusan Akhir
 
@@ -508,5 +526,5 @@ Untuk kebutuhan tool internal _customer service_ marketplace dengan **1.351 prod
 3. **Konsep Computational Overhead (Wikipedia):** _Overhead (computing)_, [https://en.wikipedia.org/wiki/Overhead\_(computing)](<https://en.wikipedia.org/wiki/Overhead_(computing)>).
 4. **Materi Kuliah:** Slide & Modul Perkuliahan _Analisis Kompleksitas Algoritma (CAK2BAB2)_, Fakultas Informatika, Telkom University, 2026.
 5. **Dokumentasi Pengukuran Waktu & Visualisasi:**
-   - Node.js Performance Measurement APIs (`perf_hooks` — `performance.now()`): [https://nodejs.org/api/perf_hooks.html](https://nodejs.org/api/perf_hooks.html)
+   - Node.js Performance Measurement APIs (`perf_hooks`  `performance.now()`): [https://nodejs.org/api/perf_hooks.html](https://nodejs.org/api/perf_hooks.html)
    - Chart.js Documentation: [https://www.chartjs.org/docs/latest/](https://www.chartjs.org/docs/latest/)

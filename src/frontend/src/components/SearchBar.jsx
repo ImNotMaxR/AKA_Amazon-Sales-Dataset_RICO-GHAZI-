@@ -14,9 +14,8 @@ export default function SearchBar({
   onResetFilters,
   hasActiveFilters,
 }) {
-  // Submit manual waktu user tekan Enter atau klik tombol Cari
-  const handleSubmit = (e) => {
-    e.preventDefault();
+  // Pencarian hanya dijalankan saat tombol Cari diklik user
+  const handleSearchClick = () => {
     if (productId.trim()) {
       onSearch(productId.trim(), algorithm);
     }
@@ -24,7 +23,10 @@ export default function SearchBar({
 
   return (
     <div className="catalog-search-row">
-      <form className="catalog-search-form" onSubmit={handleSubmit}>
+      <form
+        className="catalog-search-form"
+        onSubmit={(e) => e.preventDefault()}
+      >
         <div className="search-input-wrap">
           <Search size={16} className="search-icon" aria-hidden="true" />
           <input
@@ -48,8 +50,9 @@ export default function SearchBar({
           )}
         </div>
         <button
-          type="submit"
+          type="button"
           className="search-inline-submit"
+          onClick={handleSearchClick}
           disabled={isSearching || !productId.trim()}
         >
           {isSearching ? "Mencari..." : "Cari"}

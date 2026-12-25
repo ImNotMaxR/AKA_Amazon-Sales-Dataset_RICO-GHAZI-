@@ -60,22 +60,22 @@ function computeBreakEvenSeries(row, caseKey) {
   const diff = linMs - binMs;
 
   const hasBreakEven = diff > 0 && sortMs > 0;
-  const breakEvenK = hasBreakEven ? Math.ceil(sortMs / diff) : null;
+  const breakEvenQ = hasBreakEven ? Math.ceil(sortMs / diff) : null;
 
-  const rawMaxK = hasBreakEven ? Math.ceil(breakEvenK * 1.18) : 150;
+  const rawMaxQ = hasBreakEven ? Math.ceil(breakEvenQ * 1.18) : 150;
   const stepCount = 6;
   const niceStep = hasBreakEven
-    ? Math.max(5, Math.ceil(rawMaxK / stepCount / 5) * 5)
+    ? Math.max(5, Math.ceil(rawMaxQ / stepCount / 5) * 5)
     : 25;
-  const maxK = niceStep * stepCount;
+  const maxQ = niceStep * stepCount;
 
   const points = [];
   for (let i = 0; i <= stepCount; i++) {
-    const k = i * niceStep;
+    const q = i * niceStep;
     points.push({
-      k,
-      linearTotalMs: Number((k * linMs).toFixed(4)),
-      binaryWithSortTotalMs: Number((sortMs + k * binMs).toFixed(4)),
+      q,
+      linearTotalMs: Number((q * linMs).toFixed(4)),
+      binaryWithSortTotalMs: Number((sortMs + q * binMs).toFixed(4)),
     });
   }
 
@@ -83,23 +83,23 @@ function computeBreakEvenSeries(row, caseKey) {
     n: row.n,
     sortMs,
     hasBreakEven,
-    breakEvenK,
+    breakEvenQ,
     points,
     linMs,
     binMs,
   };
 }
 
-// Plugin Chart.js buat gambar garis putus-putus vertikal dan label k tepat di titik BEP
-function createBepMarkerPlugin(breakEvenK, maxK) {
+// Plugin Chart.js buat gambar garis putus-putus vertikal dan label q* tepat di titik BEP
+function createBepMarkerPlugin(breakEvenQ, maxQ) {
   return {
     id: "bepVerticalMarker",
     afterDatasetsDraw(chart) {
-      if (!breakEvenK || !maxK) return;
+      if (!breakEvenQ || !maxQ) return;
       const { ctx, chartArea, scales } = chart;
       if (!chartArea || !scales?.x) return;
 
-      const fraction = breakEvenK / maxK;
+      const fraction = breakEvenQ / maxQ;
       if (fraction < 0 || fraction > 1) return;
 
       const xPos = chartArea.left + fraction * (chartArea.right - chartArea.left);
@@ -114,7 +114,7 @@ function createBepMarkerPlugin(breakEvenK, maxK) {
       ctx.stroke();
       ctx.setLineDash([]);
 
-      const label = `k = ${breakEvenK.toLocaleString("id-ID")}`;
+      const label = `q = ${breakEvenQ.toLocaleString("id-ID")}`;
       ctx.font = '600 12px "Inter", system-ui, sans-serif';
       const textWidth = ctx.measureText(label).width;
       const padX = 10;
@@ -239,27 +239,29 @@ function MethodologyAdrCard({ datasetRangeLabel }) {
         </div>
 
         <div className="methodology-col">
-          <h4>ADR 01: Memilih strategi pencarian</h4>
+          <h4>Mini ADR: Pemilihan strategi pencarian</h4>
           <p>
-            Pakai <strong>Linear</strong> untuk pencarian sesekali atau data
-            yang sering berubah; tidak perlu mengurutkan lebih dulu.
+            <strong>Linear Search</strong> cukup dipakai untuk katalog kecil (
+            <code>n &lt; 100</code>), pencarian sesekali di bawah titik{" "}
+            <code>q*</code>, atau data mentah yang sering berubah sehingga biaya
+            sorting ulang membebani sistem.
           </p>
           <p>
-            Pakai <strong>Binary</strong> untuk banyak pencarian pada data
-            terurut yang sama, jika penghematan per pencarian menutup biaya
-            Merge Sort.
+            <strong>Binary Search</strong> lebih unggul untuk katalog besar (
+            <code>n &gt;= 1.000</code>), bersifat <em>read-heavy</em>, dan
+            dicari berulang kali termasuk saat ID tidak ditemukan (worst case).
           </p>
           <p>
-            Ambang:{" "}
+            Break-Even Point:{" "}
             <strong>
-              k = ⌈biaya sorting ÷ (waktu Linear − waktu Binary)⌉
+              q* = ⌈T_sort(n) ÷ (T_linear(n) − T_binary(n))⌉
             </strong>
-            . Jika Binary tidak lebih cepat, tidak ada Break Even Point.
+            . Jika Binary tidak lebih cepat, tidak ada titik impas.
           </p>
           <p className="methodology-note">
-            Kedua strategi mengikuti kontrak <code>SearchInterface</code>{" "}
-            (Strategy Pattern). Hasil waktu dipengaruhi perangkat dan beban
-            sistem.
+            Kedua algoritma terhubung lewat{" "}
+            <code>SearchInterface</code> (<code>ProductSearchContext</code>).
+            Angka waktu bisa berbeda tergantung perangkat hardware juga.
           </p>
         </div>
       </div>
@@ -297,8 +299,8 @@ export default function BenchmarkCharts({
 
   const bepPlugins = useMemo(() => {
     if (!bepAnalysis?.hasBreakEven) return [];
-    const maxK = bepAnalysis.points[bepAnalysis.points.length - 1]?.k || 0;
-    return [createBepMarkerPlugin(bepAnalysis.breakEvenK, maxK)];
+    const maxQ = bepAnalysis.points[bepAnalysis.points.length - 1]?.q || 0;
+    return [createBepMarkerPlugin(bepAnalysis.breakEvenQ, maxQ)];
   }, [bepAnalysis]);
 
   if (records.length === 0) {
@@ -364,33 +366,33 @@ export default function BenchmarkCharts({
 
   const bepChartData = bepAnalysis
     ? {
-        labels: bepAnalysis.points.map((p) => p.k.toLocaleString("id-ID")),
-        datasets: [
-          {
-            label: "Linear iteratif tanpa sorting",
-            data: bepAnalysis.points.map((p) => p.linearTotalMs),
-            borderColor: COLOR_LINEAR,
-            backgroundColor: COLOR_LINEAR,
-            borderWidth: 2,
-            pointRadius: 3.5,
-            pointHoverRadius: 5,
-            pointStyle: "circle",
-            tension: 0,
-          },
-          {
-            label: "Binary rekursif dengan Merge Sort",
-            data: bepAnalysis.points.map((p) => p.binaryWithSortTotalMs),
-            borderColor: COLOR_BINARY,
-            backgroundColor: COLOR_BINARY,
-            borderWidth: 2,
-            borderDash: [5, 4],
-            pointRadius: 3.5,
-            pointHoverRadius: 5,
-            pointStyle: "rect",
-            tension: 0,
-          },
-        ],
-      }
+      labels: bepAnalysis.points.map((p) => p.q.toLocaleString("id-ID")),
+      datasets: [
+        {
+          label: "Linear iteratif tanpa sorting",
+          data: bepAnalysis.points.map((p) => p.linearTotalMs),
+          borderColor: COLOR_LINEAR,
+          backgroundColor: COLOR_LINEAR,
+          borderWidth: 2,
+          pointRadius: 3.5,
+          pointHoverRadius: 5,
+          pointStyle: "circle",
+          tension: 0,
+        },
+        {
+          label: "Binary rekursif dengan Merge Sort",
+          data: bepAnalysis.points.map((p) => p.binaryWithSortTotalMs),
+          borderColor: COLOR_BINARY,
+          backgroundColor: COLOR_BINARY,
+          borderWidth: 2,
+          borderDash: [5, 4],
+          pointRadius: 3.5,
+          pointHoverRadius: 5,
+          pointStyle: "rect",
+          tension: 0,
+        },
+      ],
+    }
     : null;
 
   return (
@@ -439,12 +441,6 @@ export default function BenchmarkCharts({
           <span>
             <strong>2</strong> algoritma
           </span>
-        </div>
-        <div className="benchmark-meta-right">
-          Node.js / Median {activeData.config?.trials || 9} trial ×{" "}
-          {(activeData.config?.bestWorstRepetitionsPerTrial || 8000).toLocaleString("id-ID")}{" "}
-          pencarian
-          {activeData.environment?.cpu ? ` · ${activeData.environment.cpu}` : ""}
         </div>
       </div>
 
@@ -668,7 +664,7 @@ export default function BenchmarkCharts({
                 <span>
                   Biaya sorting tertutup pada{" "}
                   <strong>
-                    {bepAnalysis.breakEvenK.toLocaleString("id-ID")} pencarian
+                    {bepAnalysis.breakEvenQ.toLocaleString("id-ID")} pencarian
                   </strong>
                   .
                 </span>
@@ -686,7 +682,7 @@ export default function BenchmarkCharts({
                 data={bepChartData}
                 options={buildTimeChartOptions(
                   "Total waktu (ms)",
-                  "Jumlah pencarian (k)",
+                  "Jumlah pencarian (q)",
                 )}
                 plugins={bepPlugins}
               />
