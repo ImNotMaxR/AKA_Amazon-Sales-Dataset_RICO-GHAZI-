@@ -1148,5 +1148,1155 @@
         }
       ]
     }
+  },
+  {
+    "generatedAt": "2026-12-25T11:49:11.187Z",
+    "environment": {
+      "nodeVersion": "v24.16.0",
+      "platform": "Windows_NT 10.0.26300 (x64)",
+      "cpu": "AMD Ryzen 5 5600H with Radeon Graphics",
+      "ramGB": 13.9
+    },
+    "datasetStats": {
+      "totalRawRows": 1465,
+      "uniqueProductCount": 1351,
+      "duplicateCount": 114
+    },
+    "sizes": [
+      114,
+      163,
+      208,
+      257,
+      304,
+      349,
+      392,
+      438,
+      486,
+      531,
+      579,
+      624,
+      672,
+      718,
+      761,
+      809,
+      853,
+      897,
+      944,
+      988
+    ],
+    "config": {
+      "bestWorstRepetitionsPerTrial": 10000,
+      "trials": 10,
+      "sortRepetitionsPerTrial": 30
+    },
+    "results": [
+      {
+        "n": 114,
+        "mergeSort": {
+          "comparisons": 645,
+          "avgTimeMs": 0.00897333333333137,
+          "avgTimeUs": 8.97333333333137
+        },
+        "best": {
+          "linear": {
+            "targetId": "B07JW9H4J1",
+            "found": true,
+            "comparisons": 1,
+            "avgTimeUs": 0.04351000000000482,
+            "avgTimeMs": 0.00004351000000000482
+          },
+          "binary": {
+            "targetId": "B08Y1SJVV5",
+            "found": true,
+            "comparisons": 1,
+            "avgTimeUs": 0.045954999999997886,
+            "avgTimeMs": 0.00004595499999999789
+          }
+        },
+        "average": {
+          "linear": {
+            "comparisons": 57.5,
+            "avgTimeUs": 0.2851127819547356,
+            "avgTimeMs": 0.0002851127819547356
+          },
+          "binary": {
+            "comparisons": 5.95,
+            "avgTimeUs": 0.12070175438608963,
+            "avgTimeMs": 0.00012070175438608963
+          }
+        },
+        "worst": {
+          "linear": {
+            "targetId": "ZZZZZZZZZZ",
+            "found": false,
+            "comparisons": 114,
+            "avgTimeUs": 0.52113999999994,
+            "avgTimeMs": 0.00052113999999994
+          },
+          "binary": {
+            "targetId": "ZZZZZZZZZZ",
+            "found": false,
+            "comparisons": 7,
+            "avgTimeUs": 0.12668499999999766,
+            "avgTimeMs": 0.00012668499999999767
+          }
+        }
+      },
+      {
+        "n": 163,
+        "mergeSort": {
+          "comparisons": 1000,
+          "avgTimeMs": 0.014028333333337173,
+          "avgTimeUs": 14.028333333337173
+        },
+        "best": {
+          "linear": {
+            "targetId": "B07JW9H4J1",
+            "found": true,
+            "comparisons": 1,
+            "avgTimeUs": 0.042859999999910775,
+            "avgTimeMs": 0.000042859999999910777
+          },
+          "binary": {
+            "targetId": "B08RX8G496",
+            "found": true,
+            "comparisons": 1,
+            "avgTimeUs": 0.04538499999997612,
+            "avgTimeMs": 0.00004538499999997612
+          }
+        },
+        "average": {
+          "linear": {
+            "comparisons": 82,
+            "avgTimeUs": 0.39203732106392364,
+            "avgTimeMs": 0.00039203732106392363
+          },
+          "binary": {
+            "comparisons": 6.48,
+            "avgTimeUs": 0.13009969325137358,
+            "avgTimeMs": 0.00013009969325137357
+          }
+        },
+        "worst": {
+          "linear": {
+            "targetId": "ZZZZZZZZZZ",
+            "found": false,
+            "comparisons": 163,
+            "avgTimeUs": 0.7381050000001097,
+            "avgTimeMs": 0.0007381050000001097
+          },
+          "binary": {
+            "targetId": "ZZZZZZZZZZ",
+            "found": false,
+            "comparisons": 8,
+            "avgTimeUs": 0.14019499999973278,
+            "avgTimeMs": 0.0001401949999997328
+          }
+        }
+      },
+      {
+        "n": 208,
+        "mergeSort": {
+          "comparisons": 1355,
+          "avgTimeMs": 0.018138333333337187,
+          "avgTimeUs": 18.138333333337187
+        },
+        "best": {
+          "linear": {
+            "targetId": "B07JW9H4J1",
+            "found": true,
+            "comparisons": 1,
+            "avgTimeUs": 0.04362000000003263,
+            "avgTimeMs": 0.000043620000000032634
+          },
+          "binary": {
+            "targetId": "B08TGG316Z",
+            "found": true,
+            "comparisons": 1,
+            "avgTimeUs": 0.04460999999994328,
+            "avgTimeMs": 0.00004460999999994328
+          }
+        },
+        "average": {
+          "linear": {
+            "comparisons": 104.5,
+            "avgTimeUs": 0.4851341093121641,
+            "avgTimeMs": 0.0004851341093121641
+          },
+          "binary": {
+            "comparisons": 6.81,
+            "avgTimeUs": 0.13651315789487445,
+            "avgTimeMs": 0.00013651315789487445
+          }
+        },
+        "worst": {
+          "linear": {
+            "targetId": "ZZZZZZZZZZ",
+            "found": false,
+            "comparisons": 208,
+            "avgTimeUs": 0.9371849999998574,
+            "avgTimeMs": 0.0009371849999998574
+          },
+          "binary": {
+            "targetId": "ZZZZZZZZZZ",
+            "found": false,
+            "comparisons": 8,
+            "avgTimeUs": 0.1408600000000547,
+            "avgTimeMs": 0.0001408600000000547
+          }
+        }
+      },
+      {
+        "n": 257,
+        "mergeSort": {
+          "comparisons": 1767,
+          "avgTimeMs": 0.024318333333335808,
+          "avgTimeUs": 24.318333333335808
+        },
+        "best": {
+          "linear": {
+            "targetId": "B07JW9H4J1",
+            "found": true,
+            "comparisons": 1,
+            "avgTimeUs": 0.0438750000000482,
+            "avgTimeMs": 0.0000438750000000482
+          },
+          "binary": {
+            "targetId": "B08TGG316Z",
+            "found": true,
+            "comparisons": 1,
+            "avgTimeUs": 0.044825000000133744,
+            "avgTimeMs": 0.00004482500000013374
+          }
+        },
+        "average": {
+          "linear": {
+            "comparisons": 129,
+            "avgTimeUs": 0.5922178988325119,
+            "avgTimeMs": 0.0005922178988325118
+          },
+          "binary": {
+            "comparisons": 7.05,
+            "avgTimeUs": 0.1411673151753452,
+            "avgTimeMs": 0.0001411673151753452
+          }
+        },
+        "worst": {
+          "linear": {
+            "targetId": "ZZZZZZZZZZ",
+            "found": false,
+            "comparisons": 257,
+            "avgTimeUs": 1.1461149999999294,
+            "avgTimeMs": 0.0011461149999999294
+          },
+          "binary": {
+            "targetId": "ZZZZZZZZZZ",
+            "found": false,
+            "comparisons": 9,
+            "avgTimeUs": 0.15346999999998162,
+            "avgTimeMs": 0.00015346999999998163
+          }
+        }
+      },
+      {
+        "n": 304,
+        "mergeSort": {
+          "comparisons": 2147,
+          "avgTimeMs": 0.029596666666661046,
+          "avgTimeUs": 29.596666666661047
+        },
+        "best": {
+          "linear": {
+            "targetId": "B07JW9H4J1",
+            "found": true,
+            "comparisons": 1,
+            "avgTimeUs": 0.043914999999987006,
+            "avgTimeMs": 0.000043914999999987005
+          },
+          "binary": {
+            "targetId": "B08XMSKKMM",
+            "found": true,
+            "comparisons": 1,
+            "avgTimeUs": 0.04557000000010021,
+            "avgTimeMs": 0.00004557000000010021
+          }
+        },
+        "average": {
+          "linear": {
+            "comparisons": 152.5,
+            "avgTimeUs": 0.6912322874494012,
+            "avgTimeMs": 0.0006912322874494013
+          },
+          "binary": {
+            "comparisons": 7.35,
+            "avgTimeUs": 0.146090587044785,
+            "avgTimeMs": 0.000146090587044785
+          }
+        },
+        "worst": {
+          "linear": {
+            "targetId": "ZZZZZZZZZZ",
+            "found": false,
+            "comparisons": 304,
+            "avgTimeUs": 1.347595000000024,
+            "avgTimeMs": 0.0013475950000000241
+          },
+          "binary": {
+            "targetId": "ZZZZZZZZZZ",
+            "found": false,
+            "comparisons": 9,
+            "avgTimeUs": 0.15485999999993966,
+            "avgTimeMs": 0.00015485999999993966
+          }
+        }
+      },
+      {
+        "n": 349,
+        "mergeSort": {
+          "comparisons": 2542,
+          "avgTimeMs": 0.037198333333348425,
+          "avgTimeUs": 37.19833333334842
+        },
+        "best": {
+          "linear": {
+            "targetId": "B07JW9H4J1",
+            "found": true,
+            "comparisons": 1,
+            "avgTimeUs": 0.04358999999975595,
+            "avgTimeMs": 0.00004358999999975595
+          },
+          "binary": {
+            "targetId": "B08YXJJW8H",
+            "found": true,
+            "comparisons": 1,
+            "avgTimeUs": 0.04524500000014768,
+            "avgTimeMs": 0.00004524500000014768
+          }
+        },
+        "average": {
+          "linear": {
+            "comparisons": 175,
+            "avgTimeUs": 0.7882130763212987,
+            "avgTimeMs": 0.0007882130763212986
+          },
+          "binary": {
+            "comparisons": 7.56,
+            "avgTimeUs": 0.15201875488471844,
+            "avgTimeMs": 0.00015201875488471845
+          }
+        },
+        "worst": {
+          "linear": {
+            "targetId": "ZZZZZZZZZZ",
+            "found": false,
+            "comparisons": 349,
+            "avgTimeUs": 1.5522399999996197,
+            "avgTimeMs": 0.0015522399999996197
+          },
+          "binary": {
+            "targetId": "ZZZZZZZZZZ",
+            "found": false,
+            "comparisons": 9,
+            "avgTimeUs": 0.15077499999980545,
+            "avgTimeMs": 0.00015077499999980546
+          }
+        }
+      },
+      {
+        "n": 392,
+        "mergeSort": {
+          "comparisons": 2911,
+          "avgTimeMs": 0.04195999999999837,
+          "avgTimeUs": 41.95999999999837
+        },
+        "best": {
+          "linear": {
+            "targetId": "B07JW9H4J1",
+            "found": true,
+            "comparisons": 1,
+            "avgTimeUs": 0.043865000000380405,
+            "avgTimeMs": 0.00004386500000038041
+          },
+          "binary": {
+            "targetId": "B093ZNQZ2Y",
+            "found": true,
+            "comparisons": 1,
+            "avgTimeUs": 0.044640000000333656,
+            "avgTimeMs": 0.000044640000000333656
+          }
+        },
+        "average": {
+          "linear": {
+            "comparisons": 196.5,
+            "avgTimeUs": 0.8760714285712048,
+            "avgTimeMs": 0.0008760714285712048
+          },
+          "binary": {
+            "comparisons": 7.72,
+            "avgTimeUs": 0.15309948979634957,
+            "avgTimeMs": 0.00015309948979634958
+          }
+        },
+        "worst": {
+          "linear": {
+            "targetId": "ZZZZZZZZZZ",
+            "found": false,
+            "comparisons": 392,
+            "avgTimeUs": 1.7340550000000916,
+            "avgTimeMs": 0.0017340550000000917
+          },
+          "binary": {
+            "targetId": "ZZZZZZZZZZ",
+            "found": false,
+            "comparisons": 9,
+            "avgTimeUs": 0.15229500000009466,
+            "avgTimeMs": 0.00015229500000009467
+          }
+        }
+      },
+      {
+        "n": 438,
+        "mergeSort": {
+          "comparisons": 3299,
+          "avgTimeMs": 0.0501250000000141,
+          "avgTimeUs": 50.125000000014104
+        },
+        "best": {
+          "linear": {
+            "targetId": "B07JW9H4J1",
+            "found": true,
+            "comparisons": 1,
+            "avgTimeUs": 0.04322499999949514,
+            "avgTimeMs": 0.00004322499999949514
+          },
+          "binary": {
+            "targetId": "B094YFFSMY",
+            "found": true,
+            "comparisons": 1,
+            "avgTimeUs": 0.044369999999935315,
+            "avgTimeMs": 0.00004436999999993532
+          }
+        },
+        "average": {
+          "linear": {
+            "comparisons": 219.5,
+            "avgTimeUs": 0.9714231354640235,
+            "avgTimeMs": 0.0009714231354640235
+          },
+          "binary": {
+            "comparisons": 7.85,
+            "avgTimeUs": 0.15573313038975645,
+            "avgTimeMs": 0.00015573313038975644
+          }
+        },
+        "worst": {
+          "linear": {
+            "targetId": "ZZZZZZZZZZ",
+            "found": false,
+            "comparisons": 438,
+            "avgTimeUs": 1.941084999999691,
+            "avgTimeMs": 0.0019410849999996912
+          },
+          "binary": {
+            "targetId": "ZZZZZZZZZZ",
+            "found": false,
+            "comparisons": 9,
+            "avgTimeUs": 0.15323000000004186,
+            "avgTimeMs": 0.00015323000000004187
+          }
+        }
+      },
+      {
+        "n": 486,
+        "mergeSort": {
+          "comparisons": 3753,
+          "avgTimeMs": 0.056591666666671855,
+          "avgTimeUs": 56.591666666671856
+        },
+        "best": {
+          "linear": {
+            "targetId": "B07JW9H4J1",
+            "found": true,
+            "comparisons": 1,
+            "avgTimeUs": 0.04333000000008269,
+            "avgTimeMs": 0.00004333000000008269
+          },
+          "binary": {
+            "targetId": "B096MSW6CT",
+            "found": true,
+            "comparisons": 1,
+            "avgTimeUs": 0.044445000000030176,
+            "avgTimeMs": 0.000044445000000030174
+          }
+        },
+        "average": {
+          "linear": {
+            "comparisons": 243.5,
+            "avgTimeUs": 1.0823173868308844,
+            "avgTimeMs": 0.0010823173868308843
+          },
+          "binary": {
+            "comparisons": 7.97,
+            "avgTimeUs": 0.16019804526792092,
+            "avgTimeMs": 0.0001601980452679209
+          }
+        },
+        "worst": {
+          "linear": {
+            "targetId": "ZZZZZZZZZZ",
+            "found": false,
+            "comparisons": 486,
+            "avgTimeUs": 2.1631599999998112,
+            "avgTimeMs": 0.0021631599999998113
+          },
+          "binary": {
+            "targetId": "ZZZZZZZZZZ",
+            "found": false,
+            "comparisons": 9,
+            "avgTimeUs": 0.1532050000004574,
+            "avgTimeMs": 0.00015320500000045738
+          }
+        }
+      },
+      {
+        "n": 531,
+        "mergeSort": {
+          "comparisons": 4165,
+          "avgTimeMs": 0.06664000000002943,
+          "avgTimeUs": 66.64000000002943
+        },
+        "best": {
+          "linear": {
+            "targetId": "B07JW9H4J1",
+            "found": true,
+            "comparisons": 1,
+            "avgTimeUs": 0.04361499999988609,
+            "avgTimeMs": 0.00004361499999988609
+          },
+          "binary": {
+            "targetId": "B098NS6PVG",
+            "found": true,
+            "comparisons": 1,
+            "avgTimeUs": 0.044724999999994006,
+            "avgTimeMs": 0.000044724999999994006
+          }
+        },
+        "average": {
+          "linear": {
+            "comparisons": 266,
+            "avgTimeUs": 1.1907586763556979,
+            "avgTimeMs": 0.0011907586763556979
+          },
+          "binary": {
+            "comparisons": 8.09,
+            "avgTimeUs": 0.16108420769562998,
+            "avgTimeMs": 0.00016108420769562999
+          }
+        },
+        "worst": {
+          "linear": {
+            "targetId": "ZZZZZZZZZZ",
+            "found": false,
+            "comparisons": 531,
+            "avgTimeUs": 2.3682150000003275,
+            "avgTimeMs": 0.0023682150000003273
+          },
+          "binary": {
+            "targetId": "ZZZZZZZZZZ",
+            "found": false,
+            "comparisons": 10,
+            "avgTimeUs": 0.16924499999947784,
+            "avgTimeMs": 0.00016924499999947784
+          }
+        }
+      },
+      {
+        "n": 579,
+        "mergeSort": {
+          "comparisons": 4619,
+          "avgTimeMs": 0.07642166666667738,
+          "avgTimeUs": 76.42166666667738
+        },
+        "best": {
+          "linear": {
+            "targetId": "B07JW9H4J1",
+            "found": true,
+            "comparisons": 1,
+            "avgTimeUs": 0.04393000000009124,
+            "avgTimeMs": 0.000043930000000091244
+          },
+          "binary": {
+            "targetId": "B098QXR9X2",
+            "found": true,
+            "comparisons": 1,
+            "avgTimeUs": 0.04480000000016844,
+            "avgTimeMs": 0.00004480000000016844
+          }
+        },
+        "average": {
+          "linear": {
+            "comparisons": 290,
+            "avgTimeUs": 1.2974093264262483,
+            "avgTimeMs": 0.0012974093264262482
+          },
+          "binary": {
+            "comparisons": 8.25,
+            "avgTimeUs": 0.16516983304551508,
+            "avgTimeMs": 0.0001651698330455151
+          }
+        },
+        "worst": {
+          "linear": {
+            "targetId": "ZZZZZZZZZZ",
+            "found": false,
+            "comparisons": 579,
+            "avgTimeUs": 2.5755299999996852,
+            "avgTimeMs": 0.002575529999999685
+          },
+          "binary": {
+            "targetId": "ZZZZZZZZZZ",
+            "found": false,
+            "comparisons": 10,
+            "avgTimeUs": 0.16877000000140469,
+            "avgTimeMs": 0.0001687700000014047
+          }
+        }
+      },
+      {
+        "n": 624,
+        "mergeSort": {
+          "comparisons": 5049,
+          "avgTimeMs": 0.08544833333333675,
+          "avgTimeUs": 85.44833333333675
+        },
+        "best": {
+          "linear": {
+            "targetId": "B07JW9H4J1",
+            "found": true,
+            "comparisons": 1,
+            "avgTimeUs": 0.04336499999942589,
+            "avgTimeMs": 0.00004336499999942589
+          },
+          "binary": {
+            "targetId": "B095244Q22",
+            "found": true,
+            "comparisons": 1,
+            "avgTimeUs": 0.0447099999992588,
+            "avgTimeMs": 0.0000447099999992588
+          }
+        },
+        "average": {
+          "linear": {
+            "comparisons": 312.5,
+            "avgTimeUs": 1.3890892094028555,
+            "avgTimeMs": 0.0013890892094028556
+          },
+          "binary": {
+            "comparisons": 8.38,
+            "avgTimeUs": 0.1665598290591334,
+            "avgTimeMs": 0.0001665598290591334
+          }
+        },
+        "worst": {
+          "linear": {
+            "targetId": "ZZZZZZZZZZ",
+            "found": false,
+            "comparisons": 624,
+            "avgTimeUs": 2.7775950000000877,
+            "avgTimeMs": 0.002777595000000088
+          },
+          "binary": {
+            "targetId": "ZZZZZZZZZZ",
+            "found": false,
+            "comparisons": 10,
+            "avgTimeUs": 0.1672399999998561,
+            "avgTimeMs": 0.00016723999999985608
+          }
+        }
+      },
+      {
+        "n": 672,
+        "mergeSort": {
+          "comparisons": 5495,
+          "avgTimeMs": 0.09281333333336382,
+          "avgTimeUs": 92.81333333336381
+        },
+        "best": {
+          "linear": {
+            "targetId": "B07JW9H4J1",
+            "found": true,
+            "comparisons": 1,
+            "avgTimeUs": 0.043250000000034566,
+            "avgTimeMs": 0.00004325000000003457
+          },
+          "binary": {
+            "targetId": "B08ZN4B121",
+            "found": true,
+            "comparisons": 1,
+            "avgTimeUs": 0.04432499999991251,
+            "avgTimeMs": 0.00004432499999991251
+          }
+        },
+        "average": {
+          "linear": {
+            "comparisons": 336.5,
+            "avgTimeUs": 1.4883482142873765,
+            "avgTimeMs": 0.0014883482142873765
+          },
+          "binary": {
+            "comparisons": 8.49,
+            "avgTimeUs": 0.16745535713996995,
+            "avgTimeMs": 0.00016745535713996994
+          }
+        },
+        "worst": {
+          "linear": {
+            "targetId": "ZZZZZZZZZZ",
+            "found": false,
+            "comparisons": 672,
+            "avgTimeUs": 2.9372550000006186,
+            "avgTimeMs": 0.0029372550000006186
+          },
+          "binary": {
+            "targetId": "ZZZZZZZZZZ",
+            "found": false,
+            "comparisons": 10,
+            "avgTimeUs": 0.16682000000052993,
+            "avgTimeMs": 0.00016682000000052994
+          }
+        }
+      },
+      {
+        "n": 718,
+        "mergeSort": {
+          "comparisons": 5954,
+          "avgTimeMs": 0.10072833333335135,
+          "avgTimeUs": 100.72833333335134
+        },
+        "best": {
+          "linear": {
+            "targetId": "B07JW9H4J1",
+            "found": true,
+            "comparisons": 1,
+            "avgTimeUs": 0.04317999999957465,
+            "avgTimeMs": 0.00004317999999957465
+          },
+          "binary": {
+            "targetId": "B08XXVXP3J",
+            "found": true,
+            "comparisons": 1,
+            "avgTimeUs": 0.044299999999543614,
+            "avgTimeMs": 0.00004429999999954361
+          }
+        },
+        "average": {
+          "linear": {
+            "comparisons": 359.5,
+            "avgTimeUs": 1.5769916434540905,
+            "avgTimeMs": 0.0015769916434540904
+          },
+          "binary": {
+            "comparisons": 8.59,
+            "avgTimeUs": 0.16885793871738075,
+            "avgTimeMs": 0.00016885793871738075
+          }
+        },
+        "worst": {
+          "linear": {
+            "targetId": "ZZZZZZZZZZ",
+            "found": false,
+            "comparisons": 718,
+            "avgTimeUs": 3.172715000001972,
+            "avgTimeMs": 0.003172715000001972
+          },
+          "binary": {
+            "targetId": "ZZZZZZZZZZ",
+            "found": false,
+            "comparisons": 10,
+            "avgTimeUs": 0.1680700000012621,
+            "avgTimeMs": 0.0001680700000012621
+          }
+        }
+      },
+      {
+        "n": 761,
+        "mergeSort": {
+          "comparisons": 6336,
+          "avgTimeMs": 0.11096500000000256,
+          "avgTimeUs": 110.96500000000256
+        },
+        "best": {
+          "linear": {
+            "targetId": "B07JW9H4J1",
+            "found": true,
+            "comparisons": 1,
+            "avgTimeUs": 0.043660000000181755,
+            "avgTimeMs": 0.00004366000000018175
+          },
+          "binary": {
+            "targetId": "B08VFF6JQ8",
+            "found": true,
+            "comparisons": 1,
+            "avgTimeUs": 0.04493000000038592,
+            "avgTimeMs": 0.00004493000000038592
+          }
+        },
+        "average": {
+          "linear": {
+            "comparisons": 381,
+            "avgTimeUs": 1.6858212877810208,
+            "avgTimeMs": 0.001685821287781021
+          },
+          "binary": {
+            "comparisons": 8.67,
+            "avgTimeUs": 0.17165571616117603,
+            "avgTimeMs": 0.00017165571616117604
+          }
+        },
+        "worst": {
+          "linear": {
+            "targetId": "ZZZZZZZZZZ",
+            "found": false,
+            "comparisons": 761,
+            "avgTimeUs": 3.3501400000011925,
+            "avgTimeMs": 0.0033501400000011923
+          },
+          "binary": {
+            "targetId": "ZZZZZZZZZZ",
+            "found": false,
+            "comparisons": 10,
+            "avgTimeUs": 0.1675149999991845,
+            "avgTimeMs": 0.00016751499999918452
+          }
+        }
+      },
+      {
+        "n": 809,
+        "mergeSort": {
+          "comparisons": 6846,
+          "avgTimeMs": 0.11997000000001208,
+          "avgTimeUs": 119.97000000001208
+        },
+        "best": {
+          "linear": {
+            "targetId": "B07JW9H4J1",
+            "found": true,
+            "comparisons": 1,
+            "avgTimeUs": 0.04283500000146887,
+            "avgTimeMs": 0.00004283500000146887
+          },
+          "binary": {
+            "targetId": "B08V9C4B1J",
+            "found": true,
+            "comparisons": 1,
+            "avgTimeUs": 0.04412499999766624,
+            "avgTimeMs": 0.000044124999997666236
+          }
+        },
+        "average": {
+          "linear": {
+            "comparisons": 405,
+            "avgTimeUs": 1.7645704573535994,
+            "avgTimeMs": 0.0017645704573535995
+          },
+          "binary": {
+            "comparisons": 8.75,
+            "avgTimeUs": 0.17269777502805875,
+            "avgTimeMs": 0.00017269777502805874
+          }
+        },
+        "worst": {
+          "linear": {
+            "targetId": "ZZZZZZZZZZ",
+            "found": false,
+            "comparisons": 809,
+            "avgTimeUs": 3.5752549999963774,
+            "avgTimeMs": 0.0035752549999963773
+          },
+          "binary": {
+            "targetId": "ZZZZZZZZZZ",
+            "found": false,
+            "comparisons": 10,
+            "avgTimeUs": 0.16644000000114828,
+            "avgTimeMs": 0.0001664400000011483
+          }
+        }
+      },
+      {
+        "n": 853,
+        "mergeSort": {
+          "comparisons": 7242,
+          "avgTimeMs": 0.13011666666670862,
+          "avgTimeUs": 130.11666666670862
+        },
+        "best": {
+          "linear": {
+            "targetId": "B07JW9H4J1",
+            "found": true,
+            "comparisons": 1,
+            "avgTimeUs": 0.04323000000094908,
+            "avgTimeMs": 0.00004323000000094908
+          },
+          "binary": {
+            "targetId": "B08TDJNM3G",
+            "found": true,
+            "comparisons": 1,
+            "avgTimeUs": 0.044464999999581784,
+            "avgTimeMs": 0.000044464999999581785
+          }
+        },
+        "average": {
+          "linear": {
+            "comparisons": 427,
+            "avgTimeUs": 1.8743991793622703,
+            "avgTimeMs": 0.0018743991793622704
+          },
+          "binary": {
+            "comparisons": 8.81,
+            "avgTimeUs": 0.17482415005065083,
+            "avgTimeMs": 0.00017482415005065082
+          }
+        },
+        "worst": {
+          "linear": {
+            "targetId": "ZZZZZZZZZZ",
+            "found": false,
+            "comparisons": 853,
+            "avgTimeUs": 3.7689199999989795,
+            "avgTimeMs": 0.0037689199999989794
+          },
+          "binary": {
+            "targetId": "ZZZZZZZZZZ",
+            "found": false,
+            "comparisons": 10,
+            "avgTimeUs": 0.16730499999994208,
+            "avgTimeMs": 0.00016730499999994207
+          }
+        }
+      },
+      {
+        "n": 897,
+        "mergeSort": {
+          "comparisons": 7674,
+          "avgTimeMs": 0.13634166666670353,
+          "avgTimeUs": 136.34166666670353
+        },
+        "best": {
+          "linear": {
+            "targetId": "B07JW9H4J1",
+            "found": true,
+            "comparisons": 1,
+            "avgTimeUs": 0.04294000000140841,
+            "avgTimeMs": 0.000042940000001408405
+          },
+          "binary": {
+            "targetId": "B08QX1CC14",
+            "found": true,
+            "comparisons": 1,
+            "avgTimeUs": 0.044059999999080904,
+            "avgTimeMs": 0.0000440599999990809
+          }
+        },
+        "average": {
+          "linear": {
+            "comparisons": 449,
+            "avgTimeUs": 1.9646739130503306,
+            "avgTimeMs": 0.0019646739130503308
+          },
+          "binary": {
+            "comparisons": 8.87,
+            "avgTimeUs": 0.1764214046891923,
+            "avgTimeMs": 0.0001764214046891923
+          }
+        },
+        "worst": {
+          "linear": {
+            "targetId": "ZZZZZZZZZZ",
+            "found": false,
+            "comparisons": 897,
+            "avgTimeUs": 4.077480000001378,
+            "avgTimeMs": 0.004077480000001378
+          },
+          "binary": {
+            "targetId": "ZZZZZZZZZZ",
+            "found": false,
+            "comparisons": 10,
+            "avgTimeUs": 0.1661650000001373,
+            "avgTimeMs": 0.00016616500000013728
+          }
+        }
+      },
+      {
+        "n": 944,
+        "mergeSort": {
+          "comparisons": 8150,
+          "avgTimeMs": 0.14623333333336935,
+          "avgTimeUs": 146.23333333336936
+        },
+        "best": {
+          "linear": {
+            "targetId": "B07JW9H4J1",
+            "found": true,
+            "comparisons": 1,
+            "avgTimeUs": 0.043275000001904124,
+            "avgTimeMs": 0.000043275000001904125
+          },
+          "binary": {
+            "targetId": "B08P9RYPLR",
+            "found": true,
+            "comparisons": 1,
+            "avgTimeUs": 0.0444249999994554,
+            "avgTimeMs": 0.0000444249999994554
+          }
+        },
+        "average": {
+          "linear": {
+            "comparisons": 472.5,
+            "avgTimeUs": 2.103283898307134,
+            "avgTimeMs": 0.0021032838983071336
+          },
+          "binary": {
+            "comparisons": 8.93,
+            "avgTimeUs": 0.17661546610113746,
+            "avgTimeMs": 0.00017661546610113745
+          }
+        },
+        "worst": {
+          "linear": {
+            "targetId": "ZZZZZZZZZZ",
+            "found": false,
+            "comparisons": 944,
+            "avgTimeUs": 4.228219999999556,
+            "avgTimeMs": 0.004228219999999556
+          },
+          "binary": {
+            "targetId": "ZZZZZZZZZZ",
+            "found": false,
+            "comparisons": 10,
+            "avgTimeUs": 0.16484000000159538,
+            "avgTimeMs": 0.00016484000000159538
+          }
+        }
+      },
+      {
+        "n": 988,
+        "mergeSort": {
+          "comparisons": 8601,
+          "avgTimeMs": 0.15963333333338597,
+          "avgTimeUs": 159.63333333338596
+        },
+        "best": {
+          "linear": {
+            "targetId": "B07JW9H4J1",
+            "found": true,
+            "comparisons": 1,
+            "avgTimeUs": 0.043199999999797,
+            "avgTimeMs": 0.000043199999999796996
+          },
+          "binary": {
+            "targetId": "B08MCD9JFY",
+            "found": true,
+            "comparisons": 1,
+            "avgTimeUs": 0.044184999998606145,
+            "avgTimeMs": 0.00004418499999860615
+          }
+        },
+        "average": {
+          "linear": {
+            "comparisons": 494.5,
+            "avgTimeUs": 2.193092105263418,
+            "avgTimeMs": 0.002193092105263418
+          },
+          "binary": {
+            "comparisons": 8.97,
+            "avgTimeUs": 0.17667004047818874,
+            "avgTimeMs": 0.00017667004047818873
+          }
+        },
+        "worst": {
+          "linear": {
+            "targetId": "ZZZZZZZZZZ",
+            "found": false,
+            "comparisons": 988,
+            "avgTimeUs": 4.45759999999832,
+            "avgTimeMs": 0.00445759999999832
+          },
+          "binary": {
+            "targetId": "ZZZZZZZZZZ",
+            "found": false,
+            "comparisons": 10,
+            "avgTimeUs": 0.1661699999999655,
+            "avgTimeMs": 0.0001661699999999655
+          }
+        }
+      }
+    ],
+    "breakEvenAnalysis": {
+      "n": 988,
+      "sortTimeMs": 0.15963333333338597,
+      "linearAvgMs": 0.002193092105263418,
+      "binaryAvgMs": 0.00017667004047818873,
+      "linearWorstMs": 0.00445759999999832,
+      "binaryWorstMs": 0.0001661699999999655,
+      "breakEvenQAverage": 80,
+      "breakEvenQWorst": 38,
+      "points": [
+        {
+          "q": 0,
+          "linearTotalMs": 0,
+          "binaryWithSortTotalMs": 0.15963333333338597
+        },
+        {
+          "q": 18,
+          "linearTotalMs": 0.03947565789474152,
+          "binaryWithSortTotalMs": 0.16281339406199338
+        },
+        {
+          "q": 36,
+          "linearTotalMs": 0.07895131578948304,
+          "binaryWithSortTotalMs": 0.16599345479060076
+        },
+        {
+          "q": 54,
+          "linearTotalMs": 0.11842697368422457,
+          "binaryWithSortTotalMs": 0.16917351551920817
+        },
+        {
+          "q": 72,
+          "linearTotalMs": 0.15790263157896609,
+          "binaryWithSortTotalMs": 0.17235357624781555
+        },
+        {
+          "q": 90,
+          "linearTotalMs": 0.1973782894737076,
+          "binaryWithSortTotalMs": 0.17553363697642296
+        },
+        {
+          "q": 108,
+          "linearTotalMs": 0.23685394736844914,
+          "binaryWithSortTotalMs": 0.17871369770503034
+        },
+        {
+          "q": 126,
+          "linearTotalMs": 0.27632960526319067,
+          "binaryWithSortTotalMs": 0.18189375843363775
+        },
+        {
+          "q": 144,
+          "linearTotalMs": 0.31580526315793217,
+          "binaryWithSortTotalMs": 0.18507381916224516
+        },
+        {
+          "q": 162,
+          "linearTotalMs": 0.3552809210526737,
+          "binaryWithSortTotalMs": 0.18825387989085254
+        },
+        {
+          "q": 180,
+          "linearTotalMs": 0.3947565789474152,
+          "binaryWithSortTotalMs": 0.19143394061945995
+        }
+      ]
+    }
   }
 ]

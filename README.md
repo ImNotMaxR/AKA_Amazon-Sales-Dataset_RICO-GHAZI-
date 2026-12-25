@@ -58,12 +58,12 @@ Proyek ini membangun aplikasi pencarian produk internal sekaligus membandingkan 
 
 ### Fitur Aplikasi
 
-- **Searchbar Pencarian `product_id` & Dropdown Algoritma:** Input `product_id` di bagian atas halaman utama dilengkapi dropdown pilihan `Linear Search (Iteratif)` dan `Binary Search (Rekursif)` serta tombol perbandingan cepat ke algoritma lawan.
-- **Filter Katalog Horizontal (Tanpa Sidebar):** Chip **Kategori** yang dapat digeser horizontal, input **Range Harga** (`Min — Max` dengan debouncing 400 ms & preset harga), serta pemilih **Rating Minimal 5 Bintang** dengan presisi kelipatan `0.5` (`0, 0.5, 1, ..., 5`).
-- **Katalog Produk Full-Width & Pagination Bawah:** Grid kartu produk dilengkapi pagination di bagian bawah dengan pilihan jumlah data per halaman (`10`, `25`, `50`, atau `100` produk).
-- **Halaman Uji Cepat (Card View):** Tab khusus berisi 5 kartu skenario uji cepat (**Best Case Linear**, **Best Case Binary**, **Average Case Linear**, **Average Case Binary**, dan **Worst Case ID Tidak Ditemukan**) untuk demo langsung perbandingan langkah dan waktu eksekusi.
-- **Panel Metrik Eksekusi:** Menampilkan status ditemukan/tidak, nama algoritma aktif, **jumlah langkah/perbandingan**, **waktu eksekusi murni (`performance.now()`)**, serta biaya _pre-sorting_ Merge Sort.
-- **Tab Grafik Benchmark Interaktif:** Menampilkan 4 grafik perbandingan dari `src/backend/benchmark/benchmark-results.json` menggunakan Chart.js, mendukung perbandingan multi-perangkat berdasarkan CPU & RAM.
+- **Sidebar Navigasi & Tata Letak Modern:** Navigasi samping bertajuk **Amazon Sales Dataset** dengan 3 menu utama: **Katalog produk**, **Uji cepat**, dan **Laporan pengujian**.
+- **Searchbar Pencarian `product_id` & Dropdown Algoritma:** Input `product_id` dilengkapi debouncing, tombol hapus (`X`), dropdown pilihan `Linear Search (Iteratif)` dan `Binary Search (Rekursif)`, serta tombol perbandingan cepat ke algoritma lawan.
+- **Filter Katalog & Pagination Bawah:** Chip **Kategori** yang dapat digeser horizontal, input **Range Harga** (`Min — Max`), serta pemilih **Rating Minimal 5 Bintang** kelipatan `0.5` (`0, 0.5, 1, ..., 5`) dengan debouncing, dilengkapi grid kartu produk dan pagination bawah (`10`, `25`, `50`, atau `100` produk per halaman).
+- **Halaman Detail Hasil Pencarian:** Menampilkan ringkasan metrik eksekusi dan detail produk lengkap dalam tata letak dua kolom disertai *breadcrumb* kembali ke katalog, memuat status ditemukan/tidak, algoritma aktif, **jumlah langkah/perbandingan**, **waktu eksekusi murni (`performance.now()`)**, serta biaya _pre-sorting_ Merge Sort.
+- **Halaman Uji Cepat (Card View):** Menu khusus berisi 5 kartu skenario uji cepat (**Best Case Linear**, **Best Case Binary**, **Average Case Linear**, **Average Case Binary**, dan **Worst Case ID Tidak Ditemukan**) untuk demo langsung perbandingan langkah dan waktu eksekusi.
+- **Halaman Laporan Pengujian Interaktif:** Menampilkan 4 grafik perbandingan dari `src/backend/benchmark/benchmark-results.json` menggunakan Chart.js, mendukung pemilihan hasil pengukuran lintas perangkat berdasarkan CPU & RAM.
 - **100% Implementasi Manual:** Tidak memakai `.find()`, `.indexOf()`, `.includes()`, maupun `Array.prototype.sort()` pada algoritma pencarian dan pengurutan.
 
 ---
@@ -99,11 +99,11 @@ Kedua algoritma diakses melalui satu kontrak interface seragam:
 AKA_Amazon-Sales-Dataset_RICO-GHAZI-/
 ├── package.json                           # Skrip root (concurrently) untuk menjalankan backend & frontend sekaligus
 ├── README.md                              # Dokumentasi utama dan laporan hasil pengujian
-├── screenshots/                           # [TODO] Screenshot aplikasi berjalan & 4 grafik benchmark PNG
-│   ├── 01-tampilan-awal.png               # Tampilan katalog e-commerce & bar filter horizontal
-│   ├── 02-linear-search.png               # Hasil pencarian menggunakan Linear Search (iteratif)
-│   ├── 03-binary-search.png               # Hasil pencarian menggunakan Binary Search (rekursif)
-│   ├── 04-not-found.png                   # Kondisi product_id tidak ditemukan
+├── screenshots/                           # 4 grafik benchmark PNG (tersedia) & 4 screenshot UI [TODO]
+│   ├── 01-tampilan-awal.png               # [TODO] Tampilan halaman Katalog produk & filter
+│   ├── 02-linear-search.png               # [TODO] Detail hasil pencarian Linear Search (iteratif)
+│   ├── 03-binary-search.png               # [TODO] Detail hasil pencarian Binary Search (rekursif)
+│   ├── 04-not-found.png                   # [TODO] Kondisi product_id tidak ditemukan
 │   ├── 05-grafik-best-case.png            # Grafik Best Case (Running Time vs n)
 │   ├── 06-grafik-average-case.png         # Grafik Average Case (Running Time vs n)
 │   ├── 07-grafik-worst-case.png           # Grafik Worst Case (Running Time vs n)
@@ -156,7 +156,7 @@ AKA_Amazon-Sales-Dataset_RICO-GHAZI-/
             │   ├── useCatalog.js          # Custom hook state katalog, filter & pagination
             │   └── useProductSearch.js    # Custom hook state pencarian product_id
             └── components/
-                ├── Navbar.jsx             # Navigasi 3 tab & info dataset
+                ├── Navbar.jsx             # Sidebar navigasi 3 menu (Katalog produk, Uji cepat, Laporan pengujian)
                 ├── SearchBar.jsx          # Searchbar product_id & dropdown mode algoritma
                 ├── CatalogFilterBar.jsx   # Filter horizontal: Chip Kategori, Range Harga, Rating 5 Bintang (0–5 step 0.5)
                 ├── PaginationBar.jsx      # Pagination bawah & pemilih jumlah data (10/25/50/100)
@@ -176,7 +176,7 @@ AKA_Amazon-Sales-Dataset_RICO-GHAZI-/
 1. **Clone repositori ke komputer lokal:**
 
    ```bash
-   git clone https://github.com/ImNotMaxR/AKA_Amazon-Sales-Dataset_RICO-GHAZI.git
+   git clone https://github.com/ImNotMaxR/AKA_Amazon-Sales-Dataset_RICO-GHAZI-.git
    cd AKA_Amazon-Sales-Dataset_RICO-GHAZI-
    ```
 
@@ -195,7 +195,7 @@ AKA_Amazon-Sales-Dataset_RICO-GHAZI-/
    - Backend API aktif di `http://localhost:3001`
    - Frontend Web App aktif di **`http://localhost:5173`**
 
-4. **(Setelah `linearSearch.js` selesai) Jalankan verifikasi unit & benchmark dari root:**
+4. **Jalankan verifikasi unit & benchmark dari root:**
 
    ```bash
    npm test          # Memverifikasi 100% kecocokan hasil Linear Search, Merge Sort, dan Binary Search
@@ -203,28 +203,28 @@ AKA_Amazon-Sales-Dataset_RICO-GHAZI-/
    ```
 
 5. **Cara menggunakan fitur:**
-   - Masukkan `product_id` (misalnya `B07JW9H4J1`) pada searchbar di halaman **Katalog & Pencarian**, pilih mode **Linear Search (Iteratif)** atau **Binary Search (Rekursif)** lewat dropdown, lalu klik **Cari Produk**.
-   - Gunakan bar filter horizontal di bawah searchbar untuk menyaring katalog berdasarkan **Chip Kategori**, **Range Harga (₹)** (dengan debouncing 400 ms), dan **Rating Minimal 5 Bintang** (`0` s.d. `5` kelipatan `0.5`).
+   - Masukkan `product_id` (misalnya `B07JW9H4J1`) pada searchbar di halaman **Katalog produk**, pilih mode **Linear Search (Iteratif)** atau **Binary Search (Rekursif)** lewat dropdown, lalu jalankan pencarian untuk melihat halaman **Detail Hasil Pencarian**.
+   - Gunakan bar filter di atas katalog untuk menyaring produk berdasarkan **Chip Kategori**, **Range Harga (₹)**, dan **Rating Minimal 5 Bintang** (`0` s.d. `5` kelipatan `0.5`).
    - Atur jumlah produk per halaman (`10`, `25`, `50`, `100`) dan navigasi halaman pada pagination di bagian bawah katalog.
-   - Buka tab **Uji Cepat** untuk menguji langsung 5 kartu skenario (Best Case, Average Case, dan Worst Case), atau tab **Grafik Benchmark** untuk melihat visualisasi interaktif hasil pengujian.
+   - Buka menu **Uji cepat** di sidebar untuk menguji langsung 5 kartu skenario (Best Case, Average Case, dan Worst Case), atau menu **Laporan pengujian** untuk melihat visualisasi interaktif hasil benchmark lintas perangkat.
 
 ---
 
 ## Screenshot Aplikasi
 
-> **Status:** `[TODO — Menunggu implementasi linearSearch.js selesai, lalu simpan 4 tangkapan layar aplikasi dari http://localhost:5173/ ke folder screenshots/]`
+> **Status:** `[TODO — 4 grafik benchmark (05–08) sudah tersedia di screenshots/. Simpan 4 tangkapan layar aplikasi berjalan (01–04) dari http://localhost:5173/ ke folder screenshots/]`
 
-1. **Tampilan awal aplikasi, katalog e-commerce, dan bar filter horizontal**
+1. **Tampilan awal halaman Katalog produk dan filter**
    - `[TODO: screenshots/01-tampilan-awal.png]`
-   - Penjelasan: Menampilkan header navigasi (Katalog & Pencarian, Uji Cepat, Grafik Benchmark), searchbar `product_id` beserta dropdown algoritma, bar filter horizontal (chip kategori, range harga, rating 5 bintang `0–5` step `0.5`), grid _product cards_, dan pagination bawah.
+   - Penjelasan: Menampilkan sidebar navigasi (**Katalog produk**, **Uji cepat**, **Laporan pengujian**), searchbar `product_id` beserta dropdown algoritma, filter katalog (chip kategori horizontal, range harga, rating 5 bintang `0–5` step `0.5`), grid _product cards_, dan pagination bawah.
 
-2. **Hasil pencarian dengan Linear Search (Iteratif)**
+2. **Detail hasil pencarian dengan Linear Search (Iteratif)**
    - `[TODO: screenshots/02-linear-search.png]`
-   - Penjelasan: Menampilkan panel metrik pencarian menggunakan `LinearSearch` melalui `ProductSearchContext`, memperlihatkan jumlah langkah/perbandingan linear, waktu eksekusi murni (`performance.now()`), status iteratif tanpa sorting, serta detail produk lengkap beserta tautan ke Amazon (`product_link`).
+   - Penjelasan: Menampilkan halaman **Detail Hasil Pencarian** menggunakan `LinearSearch` melalui `ProductSearchContext` dalam tata letak dua kolom, memperlihatkan jumlah langkah/perbandingan linear, waktu eksekusi murni (`performance.now()`), status iteratif tanpa sorting, serta detail produk lengkap beserta tautan ke Amazon (`product_link`).
 
-3. **Hasil pencarian dengan Binary Search (Rekursif)**
+3. **Detail hasil pencarian dengan Binary Search (Rekursif)**
    - `[TODO: screenshots/03-binary-search.png]`
-   - Penjelasan: Menampilkan hasil pencarian pada `product_id` yang sama menggunakan `BinarySearch`, memperlihatkan penurunan drastis jumlah langkah/perbandingan (maksimal 11 langkah untuk 1.351 produk) serta informasi biaya _pre-sorting_ Merge Sort manual di awal.
+   - Penjelasan: Menampilkan halaman **Detail Hasil Pencarian** pada `product_id` yang sama menggunakan `BinarySearch`, memperlihatkan penurunan drastis jumlah langkah/perbandingan (maksimal 11 langkah untuk 1.351 produk) serta informasi biaya _pre-sorting_ Merge Sort manual di awal.
 
 4. **Kondisi ketika `product_id` tidak ditemukan**
    - `[TODO: screenshots/04-not-found.png]`
@@ -236,11 +236,11 @@ AKA_Amazon-Sales-Dataset_RICO-GHAZI-/
 
 - **Fungsi pengukur waktu:** `performance.now()` dari modul bawaan Node.js `node:perf_hooks` (resolusi sub-microsecond).
 - **Bagian yang diukur:** Timer dipasang **hanya membungkus eksekusi murni algoritma pencarian** di dalam `linearSearch()` dan `binarySearch()`. Waktu `mergeSort()` diukur pada blok terpisah agar biaya sorting awal dapat dianalisis tersendiri. Proses pembacaan CSV, HTTP, dan render React tidak ikut diukur.
-- **Warm-up & Pengulangan:** Sebelum pencatatan dimulai, dilakukan fase _warm-up_ V8 JIT (4.000 iterasi pencarian dan 40 iterasi Merge Sort) agar kompilasi JIT awal tidak memengaruhi ukuran `n` kecil. Setiap titik data diambil dari **median 9 trial**, di mana tiap trial menjalankan **8.000 repetisi** untuk Best & Worst Case, multi-pass penuh terhadap seluruh `n` elemen untuk Average Case, serta **100 repetisi** untuk Merge Sort.
+- **Warm-up & Pengulangan:** Sebelum pencatatan dimulai, dilakukan fase _warm-up_ V8 JIT (4.000 iterasi pencarian dan 40 iterasi Merge Sort) agar kompilasi JIT awal tidak memengaruhi ukuran `n` kecil. Pada pengujian utama di Laptop Ghazi, setiap titik data diambil dari **median 10 trial**, di mana tiap trial menjalankan **10.000 repetisi** untuk Best & Worst Case, multi-pass penuh terhadap seluruh `n` elemen untuk Average Case, serta **30 repetisi** untuk Merge Sort (pada PC Rico: median 9 trial, 8.000 repetisi Best/Worst, dan 100 repetisi Merge Sort).
 - **Environment pengujian:**
-  - **Laptop Ghazi:** Windows 11 x64, CPU AMD Ryzen 5 5600H (12 threads @ 4.25 GHz), RAM 16 GB (13.9 GiB usable), Node.js `v24.16.0`.
-  - **PC Rico (data benchmark aktif saat ini):** Windows 10 x64 (`10.0.19045`), CPU AMD Ryzen 5 3500 6-Core Processor, RAM 16 GB (`15.9 GB` terbaca di Node.js), Node.js `v24.21.0`.
-  - *(Skrip `benchmark.js` otomatis menyimpan hasil tiap perangkat ke dalam satu file `src/backend/benchmark/benchmark-results.json` sebagai array objek terpisah berdasarkan kecocokan `environment.cpu` dan `environment.ramGB`.)*
+  - **Laptop Ghazi (data utama tabel & 4 grafik PNG):** Windows 11 x64 (`10.0.26300`), CPU AMD Ryzen 5 5600H with Radeon Graphics, RAM 16 GB (`13.9 GB` usable), Node.js `v24.16.0`.
+  - **PC Rico (data pembanding lintas perangkat):** Windows 10 x64 (`10.0.19045`), CPU AMD Ryzen 5 3500 6-Core Processor, RAM 16 GB (`15.9 GB` terbaca di Node.js), Node.js `v24.21.0`.
+  - _(Skrip `benchmark.js` otomatis menyimpan hasil tiap perangkat ke dalam satu file `src/backend/benchmark/benchmark-results.json` sebagai array objek terpisah berdasarkan kecocokan `environment.cpu` dan `environment.ramGB`.)_
 - **Variasi ukuran data (`n`):** 20 ukuran data dalam rentang `100` s.d. `1.000`:
   **`n = [114, 163, 208, 257, 304, 349, 392, 438, 486, 531, 579, 624, 672, 718, 761, 809, 853, 897, 944, 988]`**.
 
@@ -302,7 +302,7 @@ Operasi dasar (_basic operation_): perbandingan `products[i].product_id === targ
 Operasi dasar: evaluasi elemen tengah `sortedProducts[mid].product_id` pada tiap panggilan rekursif.
 
 - **Best Case:** Target tepat berada di `mid` awal → $C_{\text{best}}(n) = 1 \in \Theta(1)$.
-- **Worst Case (Relasi Rekurens & Backward Substitution):** Setiap pemanggilan rekursif melakukan 1 evaluasi tengah lalu memangkas ukuran masalah menjadi separuhnya:
+- **Worst Case (Relasi Rekurens & Substitusi Mundur):** Setiap pemanggilan rekursif melakukan 1 evaluasi tengah lalu memangkas ukuran masalah menjadi separuhnya:
 
   $$
   T(n) = T\left(\left\lfloor \frac{n}{2} \right\rfloor\right) + 1, \quad T(1) = 1
@@ -331,9 +331,9 @@ Dengan **Master Theorem** ($a = 2, b = 2, d = 1 \Rightarrow a = b^d$), diperoleh
 
 ---
 
-### Tabel Hasil Pengukuran Aktual
+### Tabel Hasil Pengukuran Empiris
 
-Data di bawah ini diambil langsung dari hasil benchmark pada **PC Rico** (`AMD Ryzen 5 3500 6-Core Processor`, RAM `15.9 GB`, Node.js `v24.21.0`) yang tersimpan di `src/backend/benchmark/benchmark-results.json`.
+Data utama di bawah ini diambil dari hasil benchmark terbaru pada **Laptop Ghazi** (`AMD Ryzen 5 5600H with Radeon Graphics`, RAM `13.9 GB`, Node.js `v24.16.0`) yang juga digunakan untuk menghasilkan 4 grafik PNG di `screenshots/`. Hasil pengujian pembanding pada **PC Rico** turut tersimpan di `src/backend/benchmark/benchmark-results.json` dan dirangkum pada tabel validasi lintas perangkat di bawah.
 
 Satuan waktu pencarian: **microsecond (µs)** · Satuan waktu Merge Sort: **milidetik (ms)** · Sumber: `src/backend/benchmark/benchmark-results.json`.
 
@@ -341,88 +341,95 @@ Satuan waktu pencarian: **microsecond (µs)** · Satuan waktu Merge Sort: **mili
 
 | Ukuran Data (`n`) | Target Linear | Langkah Linear | Waktu Linear (µs) | Target Binary | Langkah Binary | Waktu Binary (µs) |
 | :---------------: | :-----------: | :------------: | :---------------: | :-----------: | :------------: | :---------------: |
-|        114        |  `B07JW9H4J1` |       1        |       0.048       |  `B08Y1SJVV5` |       1        |       0.049       |
-|        163        |  `B07JW9H4J1` |       1        |       0.046       |  `B08RX8G496` |       1        |       0.049       |
-|        208        |  `B07JW9H4J1` |       1        |       0.049       |  `B08TGG316Z` |       1        |       0.049       |
-|        257        |  `B07JW9H4J1` |       1        |       0.047       |  `B08TGG316Z` |       1        |       0.049       |
-|        304        |  `B07JW9H4J1` |       1        |       0.052       |  `B08XMSKKMM` |       1        |       0.049       |
-|        349        |  `B07JW9H4J1` |       1        |       0.048       |  `B08YXJJW8H` |       1        |       0.049       |
-|        392        |  `B07JW9H4J1` |       1        |       0.047       |  `B093ZNQZ2Y` |       1        |       0.049       |
-|        438        |  `B07JW9H4J1` |       1        |       0.049       |  `B094YFFSMY` |       1        |       0.049       |
-|        486        |  `B07JW9H4J1` |       1        |       0.048       |  `B096MSW6CT` |       1        |       0.050       |
-|        531        |  `B07JW9H4J1` |       1        |       0.047       |  `B098NS6PVG` |       1        |       0.050       |
-|        579        |  `B07JW9H4J1` |       1        |       0.048       |  `B098QXR9X2` |       1        |       0.049       |
-|        624        |  `B07JW9H4J1` |       1        |       0.049       |  `B095244Q22` |       1        |       0.050       |
-|        672        |  `B07JW9H4J1` |       1        |       0.048       |  `B08ZN4B121` |       1        |       0.053       |
-|        718        |  `B07JW9H4J1` |       1        |       0.048       |  `B08XXVXP3J` |       1        |       0.052       |
-|        761        |  `B07JW9H4J1` |       1        |       0.048       |  `B08VFF6JQ8` |       1        |       0.051       |
-|        809        |  `B07JW9H4J1` |       1        |       0.048       |  `B08V9C4B1J` |       1        |       0.051       |
-|        853        |  `B07JW9H4J1` |       1        |       0.048       |  `B08TDJNM3G` |       1        |       0.051       |
-|        897        |  `B07JW9H4J1` |       1        |       0.049       |  `B08QX1CC14` |       1        |       0.054       |
-|        944        |  `B07JW9H4J1` |       1        |       0.048       |  `B08P9RYPLR` |       1        |       0.048       |
-|        988        |  `B07JW9H4J1` |       1        |       0.048       |  `B08MCD9JFY` |       1        |       0.049       |
+|        114        | `B07JW9H4J1`  |       1        |       0.044       | `B08Y1SJVV5`  |       1        |       0.046       |
+|        163        | `B07JW9H4J1`  |       1        |       0.043       | `B08RX8G496`  |       1        |       0.045       |
+|        208        | `B07JW9H4J1`  |       1        |       0.044       | `B08TGG316Z`  |       1        |       0.045       |
+|        257        | `B07JW9H4J1`  |       1        |       0.044       | `B08TGG316Z`  |       1        |       0.045       |
+|        304        | `B07JW9H4J1`  |       1        |       0.044       | `B08XMSKKMM`  |       1        |       0.046       |
+|        349        | `B07JW9H4J1`  |       1        |       0.044       | `B08YXJJW8H`  |       1        |       0.045       |
+|        392        | `B07JW9H4J1`  |       1        |       0.044       | `B093ZNQZ2Y`  |       1        |       0.045       |
+|        438        | `B07JW9H4J1`  |       1        |       0.043       | `B094YFFSMY`  |       1        |       0.044       |
+|        486        | `B07JW9H4J1`  |       1        |       0.043       | `B096MSW6CT`  |       1        |       0.044       |
+|        531        | `B07JW9H4J1`  |       1        |       0.044       | `B098NS6PVG`  |       1        |       0.045       |
+|        579        | `B07JW9H4J1`  |       1        |       0.044       | `B098QXR9X2`  |       1        |       0.045       |
+|        624        | `B07JW9H4J1`  |       1        |       0.043       | `B095244Q22`  |       1        |       0.045       |
+|        672        | `B07JW9H4J1`  |       1        |       0.043       | `B08ZN4B121`  |       1        |       0.044       |
+|        718        | `B07JW9H4J1`  |       1        |       0.043       | `B08XXVXP3J`  |       1        |       0.044       |
+|        761        | `B07JW9H4J1`  |       1        |       0.044       | `B08VFF6JQ8`  |       1        |       0.045       |
+|        809        | `B07JW9H4J1`  |       1        |       0.043       | `B08V9C4B1J`  |       1        |       0.044       |
+|        853        | `B07JW9H4J1`  |       1        |       0.043       | `B08TDJNM3G`  |       1        |       0.044       |
+|        897        | `B07JW9H4J1`  |       1        |       0.043       | `B08QX1CC14`  |       1        |       0.044       |
+|        944        | `B07JW9H4J1`  |       1        |       0.043       | `B08P9RYPLR`  |       1        |       0.044       |
+|        988        | `B07JW9H4J1`  |       1        |       0.043       | `B08MCD9JFY`  |       1        |       0.044       |
 
-_Penjelasan:_ Pada Best Case ini, dua-duanya sama-sama ketemu di langkah pertama (`1` perbandingan) mulai dari `n = 114` sampai `n = 988`. Waktunya pun relatif konstan di kisaran `0.046–0.052 µs` untuk Linear Search dan `0.048–0.054 µs` untuk Binary Search, jadi ga ikut naik walaupun ukuran datanya makin gede. Selisih tipisnya lebih karena overhead pemanggilan fungsi rekursif sama kondisi cache CPU saat pengujian jalan.
+_Penjelasan:_ Pada Best Case, kedua algoritma berhenti tepat pada pemeriksaan pertama (`1` perbandingan) di seluruh 20 ukuran data. Waktu eksekusinya sangat konstan di kisaran `0.043–0.044 µs` untuk Linear Search dan `0.044–0.046 µs` untuk Binary Search — membuktikan kompleksitas $O(1)$ yang tidak dipengaruhi pertambahan `n`. Selisih tipis sekitar `0.001–0.002 µs` berasal dari overhead pemanggilan fungsi rekursif pada Binary Search.
 
 #### 2. Average Case
 
 | Ukuran Data (`n`) | Rata-rata Langkah Linear | Waktu Linear (µs) | Rata-rata Langkah Binary | Waktu Binary (µs) | Percepatan Binary |
 | :---------------: | :----------------------: | :---------------: | :----------------------: | :---------------: | :---------------: |
-|        114        |          57.50           |       0.377       |           5.95           |       0.167       |       2.26x       |
-|        163        |          82.00           |       0.522       |           6.48           |       0.174       |       3.00x       |
-|        208        |          104.50          |       0.655       |           6.81           |       0.182       |       3.59x       |
-|        257        |          129.00          |       0.797       |           7.05           |       0.191       |       4.16x       |
-|        304        |          152.50          |       0.932       |           7.35           |       0.196       |       4.75x       |
-|        349        |          175.00          |       1.111       |           7.56           |       0.202       |       5.50x       |
-|        392        |          196.50          |       1.245       |           7.72           |       0.221       |       5.64x       |
-|        438        |          219.50          |       1.361       |           7.85           |       0.213       |       6.38x       |
-|        486        |          243.50          |       1.485       |           7.97           |       0.211       |       7.04x       |
-|        531        |          266.00          |       1.620       |           8.09           |       0.216       |       7.51x       |
-|        579        |          290.00          |       1.743       |           8.25           |       0.218       |       8.01x       |
-|        624        |          312.50          |       1.892       |           8.38           |       0.219       |       8.63x       |
-|        672        |          336.50          |       2.069       |           8.49           |       0.226       |       9.15x       |
-|        718        |          359.50          |       2.303       |           8.59           |       0.233       |       9.90x       |
-|        761        |          381.00          |       2.353       |           8.67           |       0.231       |      10.20x       |
-|        809        |          405.00          |       2.577       |           8.75           |       0.249       |      10.33x       |
-|        853        |          427.00          |       2.705       |           8.81           |       0.247       |      10.96x       |
-|        897        |          449.00          |       2.776       |           8.87           |       0.236       |      11.76x       |
-|        944        |          472.50          |       2.960       |           8.93           |       0.258       |      11.49x       |
-|        988        |          494.50          |       3.020       |           8.97           |       0.236       |      12.80x       |
+|        114        |          57.50           |       0.285       |           5.95           |       0.121       |       2.36x       |
+|        163        |          82.00           |       0.392       |           6.48           |       0.130       |       3.01x       |
+|        208        |          104.50          |       0.485       |           6.81           |       0.137       |       3.55x       |
+|        257        |          129.00          |       0.592       |           7.05           |       0.141       |       4.20x       |
+|        304        |          152.50          |       0.691       |           7.35           |       0.146       |       4.73x       |
+|        349        |          175.00          |       0.788       |           7.56           |       0.152       |       5.18x       |
+|        392        |          196.50          |       0.876       |           7.72           |       0.153       |       5.72x       |
+|        438        |          219.50          |       0.971       |           7.85           |       0.156       |       6.24x       |
+|        486        |          243.50          |       1.082       |           7.97           |       0.160       |       6.76x       |
+|        531        |          266.00          |       1.191       |           8.09           |       0.161       |       7.39x       |
+|        579        |          290.00          |       1.297       |           8.25           |       0.165       |       7.86x       |
+|        624        |          312.50          |       1.389       |           8.38           |       0.167       |       8.34x       |
+|        672        |          336.50          |       1.488       |           8.49           |       0.167       |       8.89x       |
+|        718        |          359.50          |       1.577       |           8.59           |       0.169       |       9.34x       |
+|        761        |          381.00          |       1.686       |           8.67           |       0.172       |       9.82x       |
+|        809        |          405.00          |       1.765       |           8.75           |       0.173       |      10.22x       |
+|        853        |          427.00          |       1.874       |           8.81           |       0.175       |      10.72x       |
+|        897        |          449.00          |       1.965       |           8.87           |       0.176       |      11.14x       |
+|        944        |          472.50          |       2.103       |           8.93           |       0.177       |      11.91x       |
+|        988        |          494.50          |       2.193       |           8.97           |       0.177       |      12.41x       |
 
-_Penjelasan:_ Di Average Case kelihatan jelas bedanya. Rata-rata langkah Linear Search pas persis sama hitungan teorinya `(n + 1) / 2`, misalnya waktu `n = 114` itu `57.50` langkah dan waktu `n = 988` naik jadi `494.50` langkah. Waktunya juga naik lurus dari `0.377 µs` ke `3.020 µs` (`8.01x`). Sedangkan Binary Search cuma naik dari `5.95` ke `8.97` langkah dengan waktu `0.167 µs` ke `0.236 µs` (`1.41x`), jadi pas `n = 988` Binary Search sudah `12.80x` lebih cepat dibanding Linear Search.
+_Penjelasan:_ Rata-rata langkah Linear Search tepat mengikuti rumus teoritis $(n + 1) / 2$, naik dari `57.50` (`n = 114`) menjadi `494.50` (`n = 988`), dengan waktu eksekusi meningkat secara linear dan monoton dari `0.285 µs` menjadi `2.193 µs` (`7.69x`). Sebaliknya, Binary Search hanya meningkat dari `5.95` menjadi `8.97` langkah dengan waktu `0.121 µs` ke `0.177 µs` (`1.46x`), sehingga mencapai percepatan **`12.41x`** pada `n = 988`.
 
 #### 3. Worst Case & Biaya Merge Sort Awal
 
 | Ukuran Data (`n`) | Langkah Linear | Waktu Linear (µs) | Langkah Binary | Waktu Binary (µs) | Percepatan Binary | Perbandingan Merge Sort | Waktu Merge Sort (ms) |
 | :---------------: | :------------: | :---------------: | :------------: | :---------------: | :---------------: | :---------------------: | :-------------------: |
-|        114        |      114       |       0.710       |       7        |       0.172       |       4.12x       |           645           |        0.0117         |
-|        163        |      163       |       1.000       |       8        |       0.192       |       5.22x       |          1.000          |        0.0190         |
-|        208        |      208       |       1.373       |       8        |       0.204       |       6.74x       |          1.355          |        0.0262         |
-|        257        |      257       |       1.571       |       9        |       0.210       |       7.47x       |          1.767          |        0.0363         |
-|        304        |      304       |       2.154       |       9        |       0.214       |      10.05x       |          2.147          |        0.0442         |
-|        349        |      349       |       2.211       |       9        |       0.209       |      10.56x       |          2.542          |        0.0666         |
-|        392        |      392       |       2.492       |       9        |       0.211       |      11.81x       |          2.911          |        0.0651         |
-|        438        |      438       |       2.711       |       9        |       0.212       |      12.76x       |          3.299          |        0.0731         |
-|        486        |      486       |       2.941       |       9        |       0.209       |      14.10x       |          3.753          |        0.0869         |
-|        531        |      531       |       3.293       |       10       |       0.227       |      14.54x       |          4.165          |        0.0908         |
-|        579        |      579       |       3.502       |       10       |       0.228       |      15.33x       |          4.619          |        0.1062         |
-|        624        |      624       |       3.772       |       10       |       0.224       |      16.82x       |          5.049          |        0.1149         |
-|        672        |      672       |       4.082       |       10       |       0.228       |      17.88x       |          5.495          |        0.1319         |
-|        718        |      718       |       4.749       |       10       |       0.238       |      19.95x       |          5.954          |        0.1506         |
-|        761        |      761       |       4.801       |       10       |       0.226       |      21.24x       |          6.336          |        0.1592         |
-|        809        |      809       |       5.014       |       10       |       0.226       |      22.18x       |          6.846          |        0.1617         |
-|        853        |      853       |       5.355       |       10       |       0.229       |      23.36x       |          7.242          |        0.1804         |
-|        897        |      897       |       5.434       |       10       |       0.224       |      24.22x       |          7.674          |        0.1897         |
-|        944        |      944       |       5.859       |       10       |       0.228       |      25.70x       |          8.150          |        0.2039         |
-|        988        |      988       |       5.937       |       10       |       0.225       |      26.36x       |          8.601          |        0.2050         |
+|        114        |      114       |       0.521       |       7        |       0.127       |       4.11x       |           645           |        0.0090         |
+|        163        |      163       |       0.738       |       8        |       0.140       |       5.26x       |          1.000          |        0.0140         |
+|        208        |      208       |       0.937       |       8        |       0.141       |       6.65x       |          1.355          |        0.0181         |
+|        257        |      257       |       1.146       |       9        |       0.153       |       7.47x       |          1.767          |        0.0243         |
+|        304        |      304       |       1.348       |       9        |       0.155       |       8.70x       |          2.147          |        0.0296         |
+|        349        |      349       |       1.552       |       9        |       0.151       |      10.30x       |          2.542          |        0.0372         |
+|        392        |      392       |       1.734       |       9        |       0.152       |      11.39x       |          2.911          |        0.0420         |
+|        438        |      438       |       1.941       |       9        |       0.153       |      12.67x       |          3.299          |        0.0501         |
+|        486        |      486       |       2.163       |       9        |       0.153       |      14.12x       |          3.753          |        0.0566         |
+|        531        |      531       |       2.368       |       10       |       0.169       |      13.99x       |          4.165          |        0.0666         |
+|        579        |      579       |       2.576       |       10       |       0.169       |      15.26x       |          4.619          |        0.0764         |
+|        624        |      624       |       2.778       |       10       |       0.167       |      16.61x       |          5.049          |        0.0854         |
+|        672        |      672       |       2.937       |       10       |       0.167       |      17.61x       |          5.495          |        0.0928         |
+|        718        |      718       |       3.173       |       10       |       0.168       |      18.88x       |          5.954          |        0.1007         |
+|        761        |      761       |       3.350       |       10       |       0.168       |      20.00x       |          6.336          |        0.1110         |
+|        809        |      809       |       3.575       |       10       |       0.166       |      21.48x       |          6.846          |        0.1200         |
+|        853        |      853       |       3.769       |       10       |       0.167       |      22.53x       |          7.242          |        0.1301         |
+|        897        |      897       |       4.077       |       10       |       0.166       |      24.54x       |          7.674          |        0.1363         |
+|        944        |      944       |       4.228       |       10       |       0.165       |      25.65x       |          8.150          |        0.1462         |
+|        988        |      988       |       4.458       |       10       |       0.166       |      26.83x       |          8.601          |        0.1596         |
 
-_Penjelasan:_ Karena ID `ZZZZZZZZZZ` emang ga ada di dataset, Linear Search mesti ngecek seluruh elemen dari awal sampai akhir (`n` langkah), sehingga waktunya naik dari `0.710 µs` ke `5.937 µs` (`8.36x`). Sementara Binary Search cuma naik dari `7` langkah (`n = 114`) jadi `10` langkah (`n = 988`) dengan waktu yang stabil di `0.172–0.238 µs`. Waktu Merge Sort awal ikut naik dari `0.0117 ms` (`645` perbandingan) ke `0.2050 ms` (`8.601` perbandingan), dan ini wajar karena kompleksitasnya $\Theta(n \log n)$ yang cuma perlu dijalankan sekali di depan sebelum pencarian berulang dilakukan.
+_Penjelasan:_ Karena ID `ZZZZZZZZZZ` tidak terdaftar di dataset, Linear Search harus memeriksa seluruh elemen (`n` langkah), sehingga waktunya naik lurus dari `0.521 µs` menjadi `4.458 µs` (`8.55x`). Sebaliknya, Binary Search hanya naik bertahap mengikuti batas pangkat dua $\lfloor \log_2 n \rfloor + 1$: `7` langkah (`n = 114`: `0.127 µs`), `8` langkah (`n = 163–208`: `0.140–0.141 µs`), `9` langkah (`n = 257–486`: `0.151–0.155 µs`), hingga `10` langkah (`n = 531–988`: `0.165–0.169 µs`), menghasilkan percepatan **`26.83x`** pada `n = 988`. Waktu Merge Sort awal meningkat mulus dari `0.0090 ms` (`645` perbandingan) menjadi `0.1596 ms` (`8.601` perbandingan) sesuai $\Theta(n \log n)$, dan hanya dijalankan satu kali di awal.
+
+#### 4. Ringkasan Validasi Lintas Perangkat (`n = 988`)
+
+| Perangkat & Spesifikasi CPU                       | Linear Avg (µs) | Binary Avg (µs) | Percepatan Avg | Linear Worst (µs) | Binary Worst (µs) | Percepatan Worst | Merge Sort (ms) | Break-Even $q_{\text{avg}}^*$ | Break-Even $q_{\text{worst}}^*$ |
+| :------------------------------------------------ | :-------------: | :-------------: | :------------: | :---------------: | :---------------: | :--------------: | :-------------: | :---------------------------: | :-----------------------------: |
+| **Laptop Ghazi** (`Ryzen 5 5600H`, RAM `13.9 GB`) |      2.193      |      0.177      |   **12.41x**   |       4.458       |       0.166       |    **26.83x**    |     0.1596      |            **80**             |             **38**              |
+| **PC Rico** (`Ryzen 5 3500`, RAM `15.9 GB`)       |      3.020      |      0.236      |   **12.80x**   |       5.937       |       0.225       |    **26.36x**    |     0.2050      |            **74**             |             **36**              |
 
 ---
 
 ## Grafik Perbandingan Running Time
 
-4 grafik PNG berikut sudah dihasilkan otomatis dari benchmark 20 ukuran data (`n = 114` s.d. `988`) dan tersimpan di folder `screenshots/`.
+4 grafik PNG berikut dihasilkan otomatis dari benchmark 20 ukuran data (`n = 114` s.d. `988`) pada **Laptop Ghazi** (`10.000` repetisi × median `10` trial) dan tersimpan di folder `screenshots/`.
 
 1. **Grafik Best Case (Running Time vs Ukuran Data)**
    - ![Grafik Best Case](screenshots/05-grafik-best-case.png)
@@ -438,21 +445,21 @@ _Penjelasan:_ Karena ID `ZZZZZZZZZZ` emang ga ada di dataset, Linear Search mest
 ## Analisis Perbandingan
 
 1. **Kesesuaian Hasil Empiris dengan Teori:**
-   Dari 20 ukuran data (`n = 114` sampai `988`), hasil pengujian aslinya sejalan sama analisis teoritisnya. Di Best Case, dua-duanya stabil di kisaran `0.046–0.054 µs` karena langsung berhenti di pengecekan pertama (`1` langkah). Nah pas masuk Average dan Worst Case, ukuran data naik `8.67x` (dari `114` ke `988`), dan waktu Linear Search ikut naik hampir sejajar yaitu `8.01x` di Average (`0.377` → `3.020 µs`) dan `8.36x` di Worst (`0.710` → `5.937 µs`). Sementara Binary Search cuma naik `1.41x` di Average (`0.167` → `0.236 µs`) dan `1.31x` di Worst (`0.172` → `0.225 µs`), jadi kelihatan banget kurva lurus Linear vs kurva landai logaritmiknya Binary.
-2. **Perbandingan Jumlah Langkah Nyata:**
-   Kalau dilihat dari jumlah perbandingan, perbedaannya makin kerasa pas datanya makin besar. Pada `n = 988` untuk Average Case, Linear Search rata-rata butuh `494.50` langkah sedangkan Binary Search cuma `8.97` langkah — artinya berkurang **`98.19%`**. Terus di Worst Case (`ZZZZZZZZZZ`), Linear Search mesti ngecek penuh `988` langkah sedangkan Binary Search cukup `10` langkah saja, alias hemat **`98.99%`** dengan kecepatan eksekusi **`26.36x`** lebih cepat.
-3. **Pengaruh Rekursi pada Binary Search:**
-   Walaupun Binary Search pake fungsi rekursif yang bikin ada tambahan overhead call stack di tiap pemanggilan, di Best Case selisihnya cuma sekitar `0.001–0.005 µs` dibanding Linear iteratif. Begitu ruang pencariannya agak gede (mulai dari `n = 114` ke atas di Average dan Worst Case), penghematan langkah `log n`-nya jauh nutupin overhead rekursi itu, sehingga waktu total Binary Search tetap menang telak.
+   Dari 20 ukuran data (`n = 114` s.d. `988`), hasil pengukuran empiris sangat konsisten dengan analisis asimtotik teoritisnya. Pada **Best Case**, kedua algoritma datar pada kisaran `0.043–0.046 µs` karena langsung berhenti pada pengecekan pertama (`1` langkah, $\Theta(1)$). Ketika ukuran data meningkat **`8.67x`** (`114 → 988`), waktu eksekusi **Linear Search** meningkat sebanding secara linear: **`7.69x`** pada Average Case (`0.285 → 2.193 µs`) dan **`8.55x`** pada Worst Case (`0.521 → 4.458 µs`). Sebaliknya, **Binary Search** hanya meningkat **`1.46x`** pada Average Case (`0.121 → 0.177 µs`) dan **`1.31x`** pada Worst Case (`0.127 → 0.166 µs`), bahkan menunjukkan pola loncatan bertingkat tepat di batas perpangkatan dua ($2^7=128$, $2^8=256$, $2^9=512$) sesuai kurva $\Theta(\log n)$.
+2. **Efisiensi Jumlah Langkah (Operasi Dasar):**
+   Pada `n = 988` untuk **Average Case**, Linear Search rata-rata memerlukan `494.50` perbandingan, sedangkan Binary Search hanya `8.97` perbandingan — menghemat **`98.19%`** operasi perbandingan. Pada **Worst Case** (`ZZZZZZZZZZ`), Linear Search memeriksa penuh `988` elemen sementara Binary Search hanya menempuh `10` langkah, atau hemat **`98.99%`** dengan kecepatan eksekusi **`26.83x`** lebih cepat.
+3. **Pengaruh Overhead Rekursi pada Binary Search:**
+   Implementasi rekursif Binary Search memang memiliki sedikit overhead _call stack_ di tiap pemanggilan fungsi, yang terlihat dari selisih tipis `0.001–0.002 µs` pada Best Case dibanding Linear Search iteratif. Namun, begitu pencarian berjalan pada Average maupun Worst Case sejak ukuran terkecil (`n = 114`), penghematan langkah logaritmik jauh melampaui overhead rekursi tersebut sehingga Binary Search tetap unggul signifikan.
 4. **Dampak Biaya Sorting di Depan:**
-   Karena Binary Search wajib pakai data terurut, di awal harus keluar biaya Merge Sort manual sebesar **`0.2050 ms`** (`205.0 µs`, `8.601` perbandingan) untuk `n = 988`. Kalau cuma nyari produk sekali aja, angka itu jelas jauh lebih mahal daripada 1 kali Linear Search — sekitar **`67.9x`** lebih lama dibanding Linear Average (`3.020 µs`) atau **`34.5x`** dibanding Linear Worst (`5.937 µs`). Tapi karena sorting cuma dilakukan sekali di awal waktu data dimuat, biaya itu langsung ketutup begitu pencarian jalan berulang kali.
-5. **Catatan Fluktuasi Mikro & Validasi Lintas Perangkat:**
-   Di beberapa titik ada sedikit naik-turun kecil (misalnya Linear Best Case di `n = 304` sempat `0.052 µs`, atau Binary Average di `n = 944` sempat `0.258 µs` lalu turun ke `0.236 µs` di `n = 988`). Hal kayak gitu normal terjadi karena faktor OS background task, CPU cache, sama optimasi V8 JIT saat benchmark berjalan. Data saat ini berasal dari pengujian **PC Rico** (`AMD Ryzen 5 3500 6-Core Processor`, RAM `15.9 GB`, Node.js `v24.21.0`), dan kalau nanti pengujian di **Laptop Ghazi** juga ikut dijalankan lalu disimpan ke `benchmark-results.json`, tren garisnya tetap bakal konsisten walau angka waktunya bisa sedikit beda karena spesifikasi CPU.
+   Karena Binary Search mensyaratkan data terurut, terdapat biaya awal Merge Sort manual sebesar **`0.1596 ms`** (`159.6 µs`, `8.601` perbandingan) untuk `n = 988`. Untuk satu kali pencarian saja, biaya sorting ini jauh lebih besar daripada satu kali Linear Search — sekitar **`72.8x`** lebih lama dibandingkan Linear Search Average (`2.193 µs`) atau **`35.8x`** dibandingkan Linear Search Worst (`4.458 µs`). Tingginya biaya awal ini juga dipengaruhi oleh jenis data yang diurutkan: Merge Sort membandingkan `product_id` bertipe **string** (bukan angka primitif) karakter per karakter, sekaligus menyalin objek dan membuat sub-array di setiap tahap penggabungan, sedangkan Linear Search cukup memeriksa kecocokan ID dalam satu perulangan tanpa menyalin data. Meski demikian, karena sorting hanya dijalankan satu kali saat katalog dimuat ke memori, biaya tersebut segera tertutupi ketika pencarian dilakukan berulang kali.
+5. **Pengujian pada Dua Perangkat:**
+   Pengujian pada dua perangkat berbeda dalam `benchmark-results.json` — **Laptop Ghazi** (`AMD Ryzen 5 5600H`) dan **PC Rico** (`AMD Ryzen 5 3500`) — menunjukkan bahwa meskipun waktu eksekusi berbeda akibat arsitektur dan _clock speed_ CPU, **jumlah perbandingan 100% identik**, rasio percepatan Binary Search pada `n = 988` sangat konsisten (**`12.41x` vs `12.80x`** di Average Case; **`26.83x` vs `26.36x`** di Worst Case), serta nilai Break-Even Point berada pada rentang yang berdekatan (`80` vs `74` pencarian pada Average Case; `38` vs `36` pencarian pada Worst Case).
 
 ---
 
 ## Mini ADR (Architecture Decision Record)
 
-- **Status:** Accepted (Berdasarkan hasil benchmark 20 ukuran data pada PC Rico)
+- **Status:** Accepted (Berdasarkan hasil benchmark 20 ukuran data pada Laptop Ghazi dan tervalidasi pada PC Rico)
 - **Topik:** Pemilihan algoritma pencarian produk berdasarkan `product_id` untuk tool internal _customer service_ marketplace.
 - **Konteks:** Staf _customer service_ perlu memverifikasi detail produk secara cepat dari **1.351 produk unik** (dan terus berkembang ke ribuan produk). Aplikasi menyediakan **Linear Search (Iteratif)** dan **Binary Search (Rekursif + Merge Sort Manual)** melalui **Search Interface / Strategy Pattern** (`ProductSearchContext`).
 
@@ -476,17 +483,21 @@ $$
 T_{\text{sort}}(n) + q \cdot T_{\text{binary}}(n) < q \cdot T_{\text{linear}}(n) \implies q > \frac{T_{\text{sort}}(n)}{T_{\text{linear}}(n) - T_{\text{binary}}(n)}
 $$
 
-Substitusi angka pengukuran pada **`n = 988`**:
+Substitusi angka pengukuran utama pada **`n = 988`** (**Laptop Ghazi**):
 
-- $T_{\text{sort}}(988) = 0{,}2050\text{ ms}$
+- $T_{\text{sort}}(988) = 0{,}1596\text{ ms}$
 - **Skenario Average Case:**
-  - $q_{\text{avg}}^* = \left\lceil \frac{0{,}2050}{0{,}003020 - 0{,}000236} \right\rceil = \mathbf{74\text{ pencarian}}$
+  - $q_{\text{avg}}^* = \left\lceil \frac{0{,}1596}{0{,}002193 - 0{,}000177} \right\rceil = \mathbf{80\text{ pencarian}}$
 - **Skenario Worst Case:**
-  - $q_{\text{worst}}^* = \left\lceil \frac{0{,}2050}{0{,}005937 - 0{,}000225} \right\rceil = \mathbf{36\text{ pencarian}}$
+  - $q_{\text{worst}}^* = \left\lceil \frac{0{,}1596}{0{,}004458 - 0{,}000166} \right\rceil = \mathbf{38\text{ pencarian}}$
+
+_(Hasil pembanding pada **PC Rico** menunjukkan pola serupa: dengan $T_{\text{sort}}(988) = 0{,}2050\text{ ms}$, diperoleh $q_{\text{avg}}^* = \mathbf{74\text{ pencarian}}$ dan $q_{\text{worst}}^* = \mathbf{36\text{ pencarian}}$.)\_
+
+_(Sebagai catatan, jika dihitung hanya dari jumlah perbandingan, Break-Even Point berada di sekitar `18` pencarian pada Average Case dan `9` pencarian pada Worst Case. Nilai Break-Even berdasarkan waktu nyata menjadi lebih tinggi — `80` dan `38` pencarian — karena setiap langkah Merge Sort membandingkan `product_id` bertipe **string** bukan angka primitif serta melibatkan penyalinan array, sehingga satu langkah sorting membutuhkan waktu lebih besar dibandingkan satu langkah pengecekan pada Linear Search.)_
 
 ### Keputusan Akhir
 
-Untuk kebutuhan tool internal _customer service_ marketplace dengan **1.351 produk unik** yang sifatnya lebih banyak dibaca dan dicari berulang kali dibanding diubah datanya, **Binary Search (Rekursif) dengan pre-sorting Merge Sort manual** paling pas dijadikan algoritma utama. Alasannya jelas dari angka Break-Even Point tadi: biaya sorting awal (`0,2050 ms`) sudah ketutup cuma dalam **`74 pencarian`** di Average Case (dan bahkan **`36 pencarian`** aja di Worst Case). Setelah lewat titik itu, setiap pencarian produk jadi jauh lebih hemat langkah dan waktu dibanding Linear Search. Sementara **Linear Search (Iteratif)** tetap dipertahankan lewat kontrak `SearchInterface` (Strategy Pattern) buat keperluan perbandingan atau kalau semisal suatu saat dipakai di katalog kecil dan data yang sering berubah terus-menerus tanpa perlu repot sorting ulang.
+Untuk kebutuhan tool internal _customer service_ marketplace dengan **1.351 produk unik** yang bersifat jauh lebih sering dicari daripada diubah, **Binary Search (Rekursif) dengan pre-sorting Merge Sort manual** ditetapkan sebagai algoritma pencarian utama. Berdasarkan perhitungan Break-Even Point pada `n = 988`, biaya sorting awal (`0,1596 ms` di Laptop Ghazi / `0,2050 ms` di PC Rico) sudah tertutupi mulai **`80` pencarian** (atau `74` di PC Rico) pada Average Case dan hanya **`38` pencarian** (atau `36` di PC Rico) pada Worst Case. Setelah melewati ambang tersebut, setiap pencarian berikutnya jauh lebih hemat langkah dan waktu dibandingkan Linear Search. Sementara itu, **Linear Search (Iteratif)** tetap dipertahankan melalui kontrak `SearchInterface` (Strategy Pattern) sebagai pembanding langsung maupun opsi untuk dataset kecil atau data mentah yang sering berubah tanpa biaya sorting awal.
 
 ---
 
@@ -494,7 +505,7 @@ Untuk kebutuhan tool internal _customer service_ marketplace dengan **1.351 prod
 
 1. **Amazon Sales Dataset (Kaggle):** Karkavelraja J., _Amazon Sales Dataset_, [https://www.kaggle.com/datasets/karkavelrajaj/amazon-sales-dataset](https://www.kaggle.com/datasets/karkavelrajaj/amazon-sales-dataset).
 2. **Algoritma Merge Sort (W3Schools DSA):** W3Schools, _DSA Merge Sort_, [https://www.w3schools.com/dsa/dsa_algo_mergesort.php](https://www.w3schools.com/dsa/dsa_algo_mergesort.php).
-3. **Konsep Computational Overhead (Wikipedia):** _Overhead (computing)_, [https://en.wikipedia.org/wiki/Overhead_(computing)](https://en.wikipedia.org/wiki/Overhead_(computing)).
+3. **Konsep Computational Overhead (Wikipedia):** _Overhead (computing)_, [https://en.wikipedia.org/wiki/Overhead\_(computing)](<https://en.wikipedia.org/wiki/Overhead_(computing)>).
 4. **Materi Kuliah:** Slide & Modul Perkuliahan _Analisis Kompleksitas Algoritma (CAK2BAB2)_, Fakultas Informatika, Telkom University, 2026.
 5. **Dokumentasi Pengukuran Waktu & Visualisasi:**
    - Node.js Performance Measurement APIs (`perf_hooks` — `performance.now()`): [https://nodejs.org/api/perf_hooks.html](https://nodejs.org/api/perf_hooks.html)

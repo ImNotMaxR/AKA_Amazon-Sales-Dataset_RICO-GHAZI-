@@ -26,9 +26,9 @@ const SIZES = [
   114, 163, 208, 257, 304, 349, 392, 438, 486, 531, 579, 624, 672, 718, 761,
   809, 853, 897, 944, 988,
 ];
-const BEST_WORST_REPS = 8000;
-const TRIALS = 9;
-const SORT_REPS = 100;
+const BEST_WORST_REPS = 10000; // Repetisi pencarian Best/Worst Case per trial untuk rata-rata waktu
+const TRIALS = 10; // Jumlah trial per ukuran data (diambil nilai median agar stabil)
+const SORT_REPS = 30; // Repetisi Merge Sort per trial untuk rata-rata waktu 1x sorting
 
 const SCREENSHOTS_DIR = path.resolve(__dirname, "../../../screenshots");
 const OUTPUT_JSON_PATH = path.resolve(__dirname, "benchmark-results.json");
@@ -51,7 +51,7 @@ function median(values) {
 
 /**
  * Mengukur satu target pencarian secara berulang (median dari beberapa trial)
- * untuk menstabilkan hasil pengukuran `performance.now()` terhadap noise OS.
+ * untuk menstabilkan hasil pengukuran `performance.now()`
  */
 function measureSingleTarget(
   context,
@@ -62,7 +62,7 @@ function measureSingleTarget(
 ) {
   context.setStrategy(strategy);
 
-  // Verifikasi hasil & langkah 1x
+  // Verifikasi hasil dan jumlah perbandingan satu kali
   const sample = context.executeSearch(dataset, targetId);
 
   const trialAvgUs = [];
@@ -143,7 +143,7 @@ function measureMergeSort(subset) {
 }
 
 /**
- * Generator line chart.
+ * Merender grafik garis (line chart) dari data benchmark ke format PNG.
  */
 function renderLineChartPng({
   outputPath,
@@ -335,7 +335,7 @@ function runBenchmark() {
   );
   console.log(`Ukuran data: [${SIZES.join(", ")}]`);
 
-  // Fase Warm-up V8 JIT menyeluruh (best, average, worst, dan merge sort)
+  // Fase warm-up V8 JIT (Best, Average, Worst Case, dan Merge Sort)
   const warmupSubset = products.slice(0, 1000);
   const warmupSorted = mergeSort(warmupSubset).sorted;
   const warmupMidId =
@@ -432,7 +432,7 @@ function runBenchmark() {
   const breakEvenQWorst =
     worstDiffMs > 0 ? Math.ceil(sortTimeMs / worstDiffMs) : null;
 
-  // Buat titik kurva break-even (0 hingga ~2.2x breakEvenQAverage)
+  // Menyusun titik kurva Break-Even Point (0 hingga ~2.2x breakEvenQAverage)
   const maxQ = breakEvenQAverage
     ? Math.max(50, Math.ceil((breakEvenQAverage * 2.2) / 10) * 10)
     : 200;
@@ -475,7 +475,7 @@ function runBenchmark() {
     },
   };
 
-  // Baca array hasil benchmark yang sudah ada; cocokkan berdasarkan CPU & RAM
+  // Membaca riwayat benchmark dan mencocokkan berdasarkan CPU serta RAM
   let records = [];
   if (fs.existsSync(OUTPUT_JSON_PATH)) {
     const content = fs.readFileSync(OUTPUT_JSON_PATH, "utf-8").trim();
@@ -525,7 +525,7 @@ function generateAllCharts(output) {
     points,
   } = breakEvenAnalysis;
 
-  // Generate 4 grafik PNG ke folder screenshots/
+  // Menghasilkan 4 grafik PNG ke folder screenshots/
   const xLabels = sizes.map((n) => String(n));
   const minN = sizes[0];
   const maxN = sizes[sizes.length - 1];
